@@ -79,7 +79,7 @@ nav button[aria-current=true]{color:var(--ink)}nav button[aria-current=true] svg
 .zm{position:absolute;right:12px;top:12px;display:grid;gap:8px}.zm button{width:46px;height:46px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 7px #0004;font-size:22px;font-weight:800}.zm #zst{font-size:14px;padding:0}
 .key{position:absolute;left:12px;top:12px;background:#fff;box-shadow:0 2px 7px #0003;font-size:.9375rem;font-weight:700;padding:4px 13px;border-radius:16px;pointer-events:none;display:flex;gap:6px;align-items:center}.key i{width:15px;height:15px;border-radius:50%;background:var(--blue)}.key span+i{background:#fff;border:3.5px solid #7f9df0;margin-left:6px}
 .cr{position:absolute;left:0;bottom:0;font-size:.8125rem;color:var(--sub);background:#ffffffe0;padding:1px 8px}
-#sel{position:absolute;inset:auto 10px 10px;max-height:62%;overflow:auto;background:#fff;border-radius:20px;box-shadow:0 4px 20px #0005;padding:14px 16px 8px;z-index:6}
+#sel:focus{outline:none}#sel{position:absolute;inset:auto 10px 10px;max-height:62%;overflow:auto;background:#fff;border-radius:20px;box-shadow:0 4px 20px #0005;padding:14px 16px 8px;z-index:6}
 #sel .x{position:sticky;top:0;float:right;width:44px;height:44px;margin:-6px -8px 0 0;border:0;border-radius:50%;background:var(--soft);font-size:20px;font-weight:800}
 #sel .one+.one{border-top:1px solid var(--line);margin-top:8px;padding-top:12px}
 #me{position:absolute;right:12px;bottom:30px;min-height:48px;padding:0 18px 0 13px;border:0;border-radius:24px;background:var(--ink);color:#fff;font-weight:800;box-shadow:0 2px 8px #0005;display:flex;align-items:center;gap:7px}#me svg{width:24px;height:24px;fill:none;stroke:var(--y);color:var(--y);stroke-width:2;stroke-linecap:round}
@@ -154,20 +154,31 @@ header{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:ce
 .nyt{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin:10px 0}.nyt button{border:0;border-radius:14px;background:#fff;min-height:54px;padding:3px 0;font-weight:800;line-height:1.3;box-shadow:0 1px 3px #0000001f}.nyt small{display:block;font-size:.75rem;color:var(--blue)}.nyt button[aria-pressed=true]{background:var(--blue);color:#fff}.nyt button[aria-pressed=true] small{color:#fff}
 #nyv .nxl{margin-top:10px}#nyv .fw{padding:9px 16px;white-space:normal;box-shadow:0 1px 3px #0000001f}#nyv .fw small{font-size:.9375rem}#nyv .fw .s2{font-weight:500;color:var(--sub)}
 .nyh{display:none}@media(min-width:900px){.nyh{display:flex;align-items:center;gap:8px;font-size:.9375rem;font-weight:700;margin:0 0 10px}.nyh button{border:0;border-radius:22px;background:#fff;min-height:44px;padding:0 16px;font-weight:700;box-shadow:0 1px 3px #0000001f}.nyh button[aria-pressed=true]{background:var(--blue);color:#fff}}
+/* 文字が大きい時(.bt)・画面の高さが足りない時(.tall)は、固定をやめてページごと動かす */
+#uses,.nyt{overflow-x:auto;scrollbar-width:none}#uses{grid-template-columns:repeat(5,minmax(max-content,1fr))}.nyt{grid-auto-columns:minmax(max-content,1fr);padding-bottom:3px}
+h1{font-size:min(1.0625rem,5.4vw)}nav button{font-size:min(.875rem,4.3vw);white-space:nowrap}.find input{width:max(158px,8em)}
+#pb{position:absolute;visibility:hidden;font-size:1rem;line-height:1;pointer-events:none}
+.sk{position:absolute;left:12px;top:8px;clip-path:inset(50%);z-index:30;background:var(--ink);color:#fff;border-radius:22px;padding:11px 18px;font-weight:700}.sk:not(:focus){height:1px;width:1px;overflow:hidden;padding:0}.sk:focus{clip-path:none}
+#off{background:var(--ink);color:#fff;font-weight:700;font-size:.9375rem;padding:6px 16px}
+@media(max-width:899px),(max-height:479px){html:has(.tall){height:auto}
+.tall{height:auto;min-height:100dvh;overflow:visible;grid-template:"head" auto "main" auto "tabs" auto/minmax(0,1fr)}.tall main{overflow:visible;min-height:60vh}.tall .mapbox{height:max(340px,78vh)}.tall nav{position:sticky;bottom:0;z-index:9}.tall #sel{max-height:80%}
+.bt .r1{flex-wrap:wrap}.bt .talk{align-items:flex-start}.bt #uses button{padding:4px 10px}.bt .nyt button{padding:4px 8px}.bt .ny{flex-wrap:wrap}.bt .ny div{flex:1 1 100%}.bt .bar{flex-wrap:wrap}.bt .bar .cr{order:9;flex:1 1 100%}.bt summary.s{grid-template-columns:50px minmax(0,1fr)}.bt summary.s .r{grid-column:2;text-align:left;white-space:normal}.bt .d dl div{grid-template-columns:minmax(0,1fr);gap:0}.bt summary .fx{grid-column:1/-1;margin-top:0}.bt .tri button{grid-template-columns:minmax(0,1fr)}.bt .tri .ic{grid-row:auto}.bt #few h2{white-space:normal;flex-wrap:wrap}.bt .fw{max-width:none}.bt .nx small{max-width:none}.bt .nx button{flex-wrap:wrap}}
 </style>
 </head>
 <body data-v="map">
+<a class="sk" href="#main" id="sk">地図をとばして店の一覧へ</a><span id="pb" aria-hidden="true">あ</span>
 <header>
   <div class="r1"><h1>江坂どこいく？</h1><select id="day" aria-label="日にち"></select></div>
   <div class="talk"><div id="who" aria-hidden="true"></div><p class="count" id="count" aria-live="polite"></p></div>
   <div id="uses" role="group" aria-label="用途"></div>
   <div class="tm"><div class="sc" id="times" role="group" aria-label="時刻"><button id="now" type="button">いま</button><div id="hr"></div></div><div class="sc chips" id="chips" role="group" aria-label="絞り込み" hidden></div><button id="flt" type="button" aria-expanded="false" aria-controls="chips"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span>しぼる</span></button></div>
+  <div id="off" role="status" hidden></div>
   <input id="time" type="hidden" value="19">
 </header>
-<div class="mapbox"><div class="mp"><div id="scr" tabindex="0" role="region" aria-label="江坂駅まわりの地図。上が北"><div id="cv"></div></div>
+<div class="mapbox"><div class="mp"><div id="scr" tabindex="0" role="region" aria-label="江坂駅まわりの地図。上が北。矢印キーで動く"><div id="cv"></div></div>
   <button class="kwp" id="kwp" type="button" hidden></button>
   <div class="ask" id="ask" hidden><span>位置を取れませんでした。今いる場所を地図でタップしてください。</span><button type="button" id="askx">やめる</button></div>
-  <div id="sel" aria-live="polite" hidden></div></div>
+  <div id="sel" role="region" aria-label="選んだ場所の店" tabindex="-1" hidden></div></div>
   <div id="few" hidden></div>
   <div class="bar"><button id="me" type="button" aria-label="現在地を出す"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.500"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3.500M12 18.500V22M2 12h3.500M18.500 12H22"/></svg><span>現在地</span></button><button id="zst" type="button" aria-label="駅前を大きく見る">駅前</button><div class="cr"><a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>を加工</div><button id="zout" type="button" aria-label="地図を縮小">−</button><button id="zin" type="button" aria-label="地図を拡大">＋</button></div></div>
 <main id="main">
@@ -488,7 +499,9 @@ function frame(){const c=$('scr'),W=c.clientWidth,H=c.clientHeight;if(!W||!H||se
   P=P.map(o=>o.s).sort((a,b)=>near(a)-near(b)).slice(0,8);const box=[...P,...(me?[{x:me[0],y:me[1]}]:[{x:ST[0],y:ST[1]}])],X=box.map(q=>q.x),Y=box.map(q=>q.y),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);
   K=Math.max(W/MW,H/MH,Math.min(1.4,(W-130)/Math.max(1,x1-x0),(H-90)/Math.max(1,y1-y0)));pins(L);c.scrollLeft=(x0+x1)/2*K-W/2;c.scrollTop=(y0+y1)/2*K-H/2;sw=W;sh=H}
 const eve=D=>D.iso==='2026-12-31'?'<br>大晦日も終夜運転はありません。<a href="https://subway.osakametro.co.jp/guide/relief_service/2026_2027_nenmatsunenshi_dia.php" target="_blank" rel="noopener">Osaka Metroのお知らせ</a>':'';
-let stale=false;function draw(){const dt=cur().t<16;if(dt)NIGHT.forEach(k=>on.delete(k));else on.delete('lc');const{D,t,L}=calc(),n=L.filter(o=>o.x.st===0).length,q=L.filter(o=>o.x.st===.5).length;
+// 作り直しで消えるボタンに居た時は、同じボタンへ戻す
+const keep=f=>{const e=document.activeElement,a=e&&e!==document.body&&['t','ny','few'].find(k=>e.dataset?.[k]!==undefined),q=a?`[data-${a}="${e.dataset[a]}"]`:e?.tagName==='SUMMARY'?`details.w[data-i="${e.parentNode.dataset.i}"]>summary`:'';f();if(q&&!document.contains(e))document.querySelector(q)?.focus({preventScroll:true})};
+let stale=false;const draw=()=>keep(paint);function paint(){const dt=cur().t<16;if(dt)NIGHT.forEach(k=>on.delete(k));else on.delete('lc');const{D,t,L}=calc(),n=L.filter(o=>o.x.st===0).length,q=L.filter(o=>o.x.st===.5).length;
   $('flash').hidden=D.iso>'2026-12-30';
   nyrow();if($('kw').value!==kw&&document.activeElement!==$('kw'))$('kw').value=GE.some(q=>q[0]===kw)?'':kw;document.querySelectorAll('#find button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===kw));$('kwp').hidden=!kw;$('kwp').textContent=`「${kw}」でさがし中 ×`;
   hrs();uses(D,t);talk(D,t,n,q,L);const mo=$('list').querySelector('.more')?.open;$('ph').textContent=$('day').value==='0'?'きょうの3軒':`${D.s.replace(/（.*/,'')}の3軒`;
@@ -514,18 +527,19 @@ function pins(L){if(!$('scr').clientWidth)return;const w=MW*K,h=MH*K,cv=$('cv');
   if(me){const x=me[0]*K,y=me[1]*K;B.push([x-34,y-14,x+34,y+42]);if(me[2])A.push(`<div class="meac" style="left:${x}px;top:${y}px;width:${me[2]*2/.981*K}px;height:${me[2]*2/.981*K}px"></div>`);A.push(`<div class="medot" style="left:${x}px;top:${y}px"></div><div class="melb" style="left:${x}px;top:${y}px">現在地</div>`)}
   g.forEach(p=>{if(p.m<1||K>=1.5)B.push([p.x-12,p.y-12,p.x+12,p.y+12])});
   g.forEach(p=>{const c=(p.m===0?' o':p.m===.5?' q':'')+(p.s?' sel':''),names=p.v.filter(o=>o.x.st===p.m||p.m>=1).map(o=>short(o.s).replace('江坂海鮮食堂 はなれ ','').replace('へぎ蕎麦と鮮魚 ','').replace('江坂海鮮食堂 ','').replace('粉もん屋 ','').replace('中国料理 ','').replace('天に昇るudon dining','天に昇る').replace('麺や ','').replace('わら焼きと海鮮 ','').replace('魚居酒屋 ','').replace('炭火焼き鳥 ','').replace('旬魚菜 ','').replace('地魚屋台 ','').replace('炭火焼肉 ','').replace('焼肉・冷麺 ','').replace('焼肉 ','').replace('韓国料理 ','').replace('くいもの屋','').replace(' 江坂駅前店','').replace(' 江坂本店','').replace('居酒屋 ','').replace('宮崎地鶏炭火焼 ',''));
-    A.push(`<button type="button" class="pin${c}" data-p="${p.k}" style="left:${p.x}px;top:${p.y}px" aria-label="${names.join('、')}"><i>${(k=>k>1?k:'')(p.v.filter(o=>o.x.st===p.m||p.m>=1).length)}</i></button>`);
+    A.push(`<button type="button" class="pin${c}" data-p="${p.k}" style="left:${p.x}px;top:${p.y}px" aria-label="${names.join('、')}（${p.m===0?'開いてる':p.m===.5?'要確認':'いまは閉まってる'}）"${p.m>=1&&!p.s?' tabindex="-1"':''}><i>${(k=>k>1?k:'')(p.v.filter(o=>o.x.st===p.m||p.m>=1).length)}</i></button>`);
     const t=names[0]+(names.length>1?' ほか':''),q=[...t].reduce((a,ch)=>a+(ch<'\u0100'?8.6:14.2),12);
     const c4=[[p.x+14,p.y-10],[p.x-14-q,p.y-10],[p.x-q/2,p.y-34],[p.x-q/2,p.y+14],[p.x+8,p.y-32],[p.x+8,p.y+13],[p.x-8-q,p.y-32],[p.x-8-q,p.y+13]].filter(([x,y])=>x>2&&y>2&&x+q<w-2&&y+20<h-2);
     if(p.m>=1&&!p.s&&K<1.5)return;const f=c4.find(([x,y])=>!hit([x,y,x+q,y+22])&&!g.some(o=>o!==p&&(o.m<1||p.m)&&o.x>x-19&&o.x<x+q+19&&o.y>y-15&&o.y<y+35))||(p.s&&c4[0]);
-    if(f){B.push([f[0],f[1],f[0]+q,f[1]+22]);A.push(`<div class="lb${c}" style="left:${f[0]}px;top:${f[1]}px">${t}</div>`)}});
+    if(f){B.push([f[0],f[1],f[0]+q,f[1]+22]);A.push(`<div class="lb${c}" aria-hidden="true" style="left:${f[0]}px;top:${f[1]}px">${t}</div>`)}});
   LM.forEach(([x,y,t])=>{const q=t.length*13+10,f=[[x*K-q/2,y*K-9],[x*K-q-14,y*K-9],[x*K+14,y*K-9]].find(([a,b])=>a>2&&b>2&&a+q<w&&b+18<h&&!hit([a,b,a+q,b+18]));if(f){B.push([f[0],f[1],f[0]+q,f[1]+18]);A.push(`<div class="lm" style="left:${f[0]}px;top:${f[1]}px">${t}</div>`)}});
   cv.innerHTML=A.join('');
   const u=C.find(has)?.v?.sort((a,b)=>(b.s===pk)-(a.s===pk)||a.x.st-b.x.st),{D,t}=cur();$('sel').hidden=!u;$('sel').innerHTML=u?'<button type="button" class="x" aria-label="閉じる">×</button>'+u.map(({s,x})=>`<div class="one"><div class="n">${s.n}</div><div class="g">${s.g}・${state(s,x)}${unsure(s,x)?`（${unsure(s,x)}）`:''}${yen(s,t)?'・'+yen(s,t):''}</div>${facts(s)}${acts(s,`<button type="button" data-go="${S.indexOf(s)}">くわしく</button>`)}</div>`).join(''):''}
 function pan(x,y){const c=$('scr');c.scrollLeft=x*K-c.clientWidth/2;c.scrollTop=y*K-c.clientHeight/2}
 function zoom(m){const c=$('scr'),x=(c.scrollLeft+c.clientWidth/2)/K,y=(c.scrollTop+c.clientHeight/2)/K;K=Math.max(Math.max(.55,Math.min(1,c.clientWidth/MW)),Math.min(2.6,K*m));pins(calc().L);pan(x,y)}
 let pk=null;function aim(s){pk=s;sel=s.x+','+s.y;pins(calc().L);pan(s.x,s.y)}
-function view(v){document.body.dataset.v=v;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===(v==='nenmatsu'?'list':v)));$('main').scrollTop=0;if(v==='nenmatsu')return nenmatsu();if(v==='pick'&&!win)choose();if(v==='list'&&stale)draw();if(v==='map'){K=Math.max(K,1,$('scr').clientWidth/MW);pins(calc().L);const s=sel?sel.split(',').map(Number):[ST[0],ST[1]+20];pan(s[0],s[1]);sw=$('scr').clientWidth;sh=$('scr').clientHeight;frame()}}
+const top0=()=>{$('main').scrollTop=0;if(document.body.classList.contains('tall'))scrollTo(0,0)};
+function view(v){document.body.dataset.v=v;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===(v==='nenmatsu'?'list':v)));top0();if(v==='nenmatsu')return nenmatsu();if(v==='pick'&&!win)choose();if(v==='list'&&stale)draw();if(v==='map'){K=Math.max(K,1,$('scr').clientWidth/MW);pins(calc().L);const s=sel?sel.split(',').map(Number):[ST[0],ST[1]+20];pan(s[0],s[1]);sw=$('scr').clientWidth;sh=$('scr').clientHeight;frame()}}
 function show(i){view('list');clr();openRow=i;draw();aim(S[i]);const e=document.querySelector(`details.w[data-i="${i}"]`);if(e){e.scrollIntoView({block:'center'});e.querySelector('summary').focus({preventScroll:true})}}
 function say(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>$('toast').hidden=true,2600)}
 function second(s){const{D,t}=cur(),t2=Math.ceil((t+1.5)*2)/2;if(s.cafe||t<15.5||t2>24)return null;
@@ -533,7 +547,7 @@ function second(s){const{D,t}=cur(),t2=Math.ceil((t+1.5)*2)/2;if(s.cafe||t<15.5|
   const c=L.filter(q=>q.o.bar),z=(c.length?c:L).sort((a,b)=>a.m-b.m).slice(0,3);return z[Math.floor(Math.random()*z.length)]||null}
 const trn=t=>t<17?'':TRAIN.filter(q=>q[0]>t).map(q=>q[1]+' '+q[2]).join('、');
 function reset(){const n=clock();if(!YE(DAYS[+$('day').value]||DAYS[0])||day0!==DAYS[0].iso)nyd=0;$('day').innerHTML=DAYS.map((q,i)=>`<option value="${i}">${q.s}</option>`).join('');$('time').value=n.t;real=n.real;nowt=n.t;day0=DAYS[0].iso;$('now').textContent='いま '+hm(n.t);isnow=true;win=null;draw();news();$('times').scrollLeft=0;if(document.body.dataset.v==='nenmatsu')nenmatsu()}
-S.forEach(s=>{[s.x,s.y]=POS[s.n];s.z=/^(江の木町|広芝町|南金田)/.test(s.a)?'南':ST[1]-s.y>2*Math.abs(s.x-ST[0])?'北':s.a.startsWith('豊津町')?'西':'東';s.d0=Math.hypot(s.x-ST[0],s.y-ST[1]);s.m2=Math.max(50,Math.round(Math.hypot(s.x-ST[0],s.y-ST[1])*.981/50)*50)});
+S.forEach(s=>{[s.x,s.y]=POS[s.n];s.z=/^(江の木町|広芝町|南金田)/.test(s.a)?'南':ST[1]-s.y>2*Math.abs(s.x-ST[0])?'北':s.a.startsWith('豊津町')||s.x<ST[0]-60?'西':'東';s.d0=Math.hypot(s.x-ST[0],s.y-ST[1]);s.m2=Math.max(50,Math.round(Math.hypot(s.x-ST[0],s.y-ST[1])*.981/50)*50)});
 const hrs=()=>{const d0=$('day').value==='0';$('now').hidden=!d0;$('hr').innerHTML=(d0?[...Array(6)].map((_,i)=>Math.floor(nowt)+1+i):[...Array(21)].map((_,i)=>i+8)).filter(t=>t<29).map(t=>`<button type="button" data-t="${t}">${t>23?(d0&&nowt>=24?'':'翌')+(t-24):t}時</button>`).join('')};
 $('chips').innerHTML=F.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="false">${l}</button>`).join('');
 const nw=a=>a.map(([d,k,n,p,u])=>`<li><time>${d}</time><b><span class="k${k==='閉店'?' c':k==='改装'?' m':''}">${k}</span>${n}</b><div><p>${p} <a href="${u}" target="_blank" rel="noopener">くわしい記事</a></p></div></li>`).join('');
@@ -543,8 +557,8 @@ $('day').onchange=()=>{if($('day').value==='0'&&(+$('time').value<=nowt||+$('tim
 // 年末年始の画面を開いたまま上の日にち・時刻を変えたら、左の日にちも合わせる(パソコン幅)
 const nysync=()=>{if(document.body.dataset.v!=='nenmatsu'||innerWidth<900)return;const i=+$('day').value;if(YE(DAYS[i])){nyd=i;nenmatsu()}};$('day').addEventListener('change',nysync);$('hr').addEventListener('click',()=>setTimeout(nysync));
 $('time').oninput=()=>{win=null;real=null;isnow=false;draw();auto()};$('hr').onclick=e=>{const b=e.target.closest('button');if(b){$('time').value=b.dataset.t;$('time').oninput()}};
-document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)view(b.dataset.v)};$('sel').onclick=e=>{if(e.target.closest('.x')){sel=null;pins(calc().L)}};$('now').onclick=()=>{reset();auto()};
-$('uses').onclick=e=>{const k=e.target.closest('button')?.dataset.u;if(!k)return;use=use===k?'':k;win=null;sel=null;openRow=null;draw();$('main').scrollTop=0;auto()};
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)view(b.dataset.v)};$('sel').onclick=e=>{if(e.target.closest('.x'))shut()};$('now').onclick=()=>{reset();auto()};
+$('uses').onclick=e=>{const k=e.target.closest('button')?.dataset.u;if(!k)return;use=use===k?'':k;win=null;sel=null;openRow=null;draw();top0();auto()};
 $('find').insertAdjacentHTML('beforeend',GE.map(q=>`<button type="button" aria-pressed="false">${q[0]}</button>`).join(''));
 const find=v=>{kw=v;win=null;sel=null;openRow=null;draw()};let kt=0;
 $('kw').oninput=()=>{clearTimeout(kt);kt=setTimeout(()=>find($('kw').value.trim().slice(0,30)),180)};$('kw').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)e.target.blur()};
@@ -561,6 +575,9 @@ $('me').onclick=()=>{if(!navigator.geolocation)return ask();say('現在地を調
   navigator.geolocation.getCurrentPosition(p=>{const c=p.coords,[x,y]=geo(c.longitude,c.latitude);$('toast').hidden=true;
     if(x>0&&y>0&&x<MW&&y<MH)return here(x,y,Math.min(c.accuracy||0,250));
     const m=Math.hypot(x-ST[0],y-ST[1])*.981;say(`地図の外にいます（江坂駅から約${m<1000?Math.round(m/50)*50+'m':(m/1000).toFixed(1)+'km'}）`)},()=>{$('toast').hidden=true;ask()},{enableHighAccuracy:true,timeout:9000,maximumAge:30000})};
+// 電波がない時: 最後に開けた中身をそのまま使い、そのことを書く
+const net=()=>{const o=$('off');o.hidden=navigator.onLine;o.textContent='電波がないため、前に読み込んだ情報で出しています。電話はそのまま使えます。'};addEventListener('online',net);addEventListener('offline',net);net();
+if('serviceWorker'in navigator&&/^(esaka-doko\.github\.io|localhost)$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 $('askx').onclick=()=>{placing=false;$('ask').hidden=true};
 document.querySelector('.ord').onclick=e=>{const o=e.target.dataset.o;if(o){ord=o;draw()}};
 // きょうの3軒: 近い・安い・ちょっと歩く の1軒ずつ。行った店は2週間、きのうまでの3日に出した店は出さない。
@@ -576,15 +593,18 @@ function choose(){const{D,t}=cur(),near3=s=>Math.round(near(s)*.981),L=calc().L.
   if(isnow&&pick.length){sh[D.iso]=[...new Set([...(Array.isArray(sh[D.iso])?sh[D.iso]:[]),...pick.map(o=>o.s.n)])];for(const k in sh)if(!(ago(k,D)<=3))delete sh[k];mem('shown',sh)}
   win={T:pick};draw()}
 function auto(){if(document.body.dataset.v==='pick'&&!win)choose()}
-$('again').onclick=()=>{roll++;choose();$('main').scrollTop=0};
-$('win').onclick=e=>{const b=e.target.closest('[data-tri]');if(b){const s=S[b.dataset.tri],{D,t}=cur();win={...win,s,x:look(s,D,t),b:second(s)};draw();aim(s);$('main').scrollTop=0}else if(e.target.closest('#bk')){win={T:win.T};draw();$('main').scrollTop=0}};
+$('again').onclick=()=>{roll++;choose();top0()};
+$('win').onclick=e=>{const b=e.target.closest('[data-tri]');if(b){const s=S[b.dataset.tri],{D,t}=cur();win={...win,s,x:look(s,D,t),b:second(s)};draw();aim(s);top0();$('bk')?.focus({preventScroll:true})}else if(e.target.closest('#bk')){const k=S.indexOf(win.s);win={T:win.T};draw();top0();document.querySelector(`[data-tri="${k}"]`)?.focus({preventScroll:true})}};
 $('zin').onclick=()=>zoom(1.4);$('zout').onclick=()=>zoom(1/1.4);$('zst').onclick=()=>{K=Math.max(1.55,$('scr').clientWidth/MW);pins(calc().L);pan(ST[0]+10,ST[1]+45)};
-$('cv').onclick=e=>{if(placing){const q=$('cv').getBoundingClientRect();return here((e.clientX-q.left)/K,(e.clientY-q.top)/K,0)}const b=e.target.closest('.pin');if(!b)return;pk=null;sel=b.dataset.p;pins(calc().L);document.querySelector('.pin.sel')?.focus({preventScroll:true})};
+$('cv').onclick=e=>{if(placing){const q=$('cv').getBoundingClientRect();return here((e.clientX-q.left)/K,(e.clientY-q.top)/K,0)}const b=e.target.closest('.pin');if(!b)return;pk=null;sel=b.dataset.p;pins(calc().L);if(!$('sel').hidden)$('sel').focus({preventScroll:true})};
+const shut=()=>{const k=sel;sel=null;pins(calc().L);const e=[...document.querySelectorAll('.pin')].find(x=>x.dataset.p===k);(e||$('scr')).focus({preventScroll:true})};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sel').hidden&&$('scr').clientWidth)shut()});
+$('sk').onclick=e=>{e.preventDefault();view('list');const s=document.querySelector('#list summary');s?.focus()};
 $('list').addEventListener('toggle',e=>{const i=e.target.dataset.i;if(i===undefined)return;if(e.target.open){const d=e.target.querySelector('.d');if(!d.firstChild){const s=S[i],{D,t}=cur();d.innerHTML=row({s,x:look(s,D,t)},D,t,true)}openRow=+i;aim(S[i])}else if(openRow===+i)openRow=null},true);
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]'),c=e.target.closest('[data-copy]');
   if(g)show(+g.dataset.go);const mp=e.target.closest('[data-map]');if(mp){clr();const s=S[mp.dataset.map];sel=s.x+','+s.y;draw();if(innerWidth<900)view('map');aim(s)}
   const fw=e.target.closest('[data-few]');if(fw){const s=S[fw.dataset.few];if(document.body.dataset.v==='map'||innerWidth>=900){sel=s.x+','+s.y;draw();aim(s)}else show(S.indexOf(s))}
-  const wt=e.target.closest('[data-went]');if(wt){const s=S[wt.dataset.went],m=mem('went');if(went(s,DAYS[0])===0)delete m[s.n];else m[s.n]=DAYS[0].iso;mem('went',m);wt.outerHTML=wb(s)}
+  const wt=e.target.closest('[data-went]');if(wt){const s=S[wt.dataset.went],m=mem('went');if(went(s,DAYS[0])===0)delete m[s.n];else m[s.n]=DAYS[0].iso;mem('went',m);const w=wt.parentNode;wt.outerHTML=wb(s);w.querySelector(`[data-went="${S.indexOf(s)}"]`)?.focus({preventScroll:true})}
   if(e.target.closest('#wipe')){try{localStorage.removeItem('doko.went');localStorage.removeItem('doko.shown')}catch{}say('この端末の記録を消しました');win=null;draw()}
   if(e.target.closest('[data-nenmatsu]')){nyd=0;view('nenmatsu')}
   const yd=e.target.closest('[data-nyd]'),ys=e.target.closest('[data-nys]');if(yd){nyd=+yd.dataset.nyd;if(innerWidth>=900)nymap();nenmatsu();document.querySelector(`[data-nyd="${nyd}"]`)?.focus()}
@@ -602,6 +622,8 @@ setInterval(tick,5000);document.addEventListener('visibilitychange',()=>{if(!doc
 // 地図は軽い絵を先に出し、細かい絵は後から
 addEventListener('load',()=>setTimeout(()=>{const i=new Image();i.onload=()=>$('cv').classList.add('hd');i.src='map.webp?3'},50));
 {const v=/[?&]v=(list|pick|news|nenmatsu)\b/.exec(location.search)||/[-#](list|pick|news|nenmatsu)\b/.exec(location.hash);if(v&&innerWidth<900)document.body.dataset.v=v[1]}
+// 文字の大きさと画面の高さを見て、固定の画面をやめるか決める
+const roomy=()=>{const bt=$('pb').offsetWidth>=21,c=document.body.classList;c.toggle('bt',bt);c.toggle('tall',bt||innerHeight<480)};roomy();new ResizeObserver(roomy).observe($('pb'));addEventListener('resize',roomy);
 K=Math.max(1,$('scr').clientWidth/MW);reset();view(innerWidth<900?document.body.dataset.v:'list');
 // 条件つきリンク: ?v=nenmatsu は年末年始の画面(1/5の朝5時からは普通の画面)。?day=mon&t=23&f=one,bar&v=list または #mon-23-one-list。知らない値は無視する
 function link(){let q=[];try{const p=new URLSearchParams(location.search);q=[p.get('day'),p.get('t'),...(p.get('f')||'').split(','),p.get('v')];if(location.hash)q.push(...decodeURIComponent(location.hash.slice(1)).split('-'))}catch{}

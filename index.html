@@ -3,12 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>江坂どこいく？</title>
-<meta name="description" content="江坂駅まわりで、いま開いている店が地図と一覧で分かります。お昼も夜も。2軒目と終電までのおまかせ、江坂の開店・閉店の知らせも。">
-<meta property="og:title" content="江坂どこいく？">
-<meta property="og:description" content="江坂駅まわりで、いま開いている店が地図と一覧で分かります。お昼も夜も。2軒目と終電までのおまかせ、江坂の開店・閉店の知らせも。">
+<title>江坂どこいく？｜江坂駅でいま開いてる店（ランチ・居酒屋・深夜・年末年始）</title>
+<meta name="description" content="江坂駅まわりで、いま営業している店が地図と一覧で分かります。平日のランチと定食、夜の居酒屋、深夜まで開いてる店、カフェまで。12/30〜1/4の年末年始に営業する店も日ごとに見られます。電話番号、終電、開店・閉店の知らせも。">
+<link rel="canonical" href="https://esaka-doko.github.io/">
+<meta property="og:title" content="江坂どこいく？｜江坂駅でいま開いてる店（ランチ・居酒屋・深夜・年末年始）">
+<meta property="og:description" content="江坂駅まわりで、いま営業している店が地図と一覧で分かります。平日のランチと定食、夜の居酒屋、深夜まで開いてる店、カフェまで。12/30〜1/4の年末年始に営業する店も日ごとに見られます。電話番号、終電、開店・閉店の知らせも。">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="江坂どこいく？">
+<meta property="og:url" content="https://esaka-doko.github.io/">
+<meta property="og:image" content="https://esaka-doko.github.io/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="江坂どこいく？ いま開いてる店が、すぐ分かる。ランチ、居酒屋、深夜、カフェ">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icon.png?2"><link rel="apple-touch-icon" href="icon.png?2">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
@@ -37,7 +46,7 @@ h1{font-size:1.0625rem;font-weight:800;line-height:1.2;white-space:nowrap}
 #hr{display:flex;gap:8px}
 #chips{flex:1;padding-left:16px}.chips button[aria-pressed=true]{background:var(--blue)}
 main{grid-area:main;overflow:hidden auto;overscroll-behavior:contain;padding:12px 16px 28px;background:var(--soft)}
-main>section{display:none}body[data-v=list] #vlist,body[data-v=pick] #vpick,body[data-v=news] #vnews{display:block}
+main>section{display:none}body[data-v=list] #vlist,body[data-v=pick] #vpick,body[data-v=news] #vnews,body[data-v=nenmatsu] #vny{display:block}
 body[data-v=map] main{display:none}body:not([data-v=map]) .mapbox{display:none}
 h2{font-size:1.375rem;font-weight:800;line-height:1.35}h3{font-size:1.125rem;font-weight:800;margin:22px 0 8px}
 .note{font-size:.9375rem;color:var(--sub)}
@@ -101,7 +110,7 @@ summary.s{list-style:none;cursor:pointer;display:grid;grid-template-columns:50px
 #vnews .k{display:inline-block;border-radius:8px;padding:0 8px;margin-right:8px;color:#fff;background:var(--blue);font-size:.875rem;font-weight:700}#vnews .k.c{background:var(--red)}#vnews .k.m{background:var(--sub)}
 .about p{font-size:.9375rem;margin-bottom:8px}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 20px;border-radius:24px;font-weight:700;z-index:20;white-space:nowrap}
-@media(max-width:899px){body:not([data-v=map]) #who{width:46px;height:46px}body:not([data-v=map]) .count{font-size:1rem}body:not([data-v=map]) .count b{font-size:1.25rem}body[data-v=news] #uses,body[data-v=news] .talk,body[data-v=news] .tm,body[data-v=news] .chips{display:none}}
+@media(max-width:899px){body:not([data-v=map]) #who{width:46px;height:46px}body:not([data-v=map]) .count{font-size:1rem}body:not([data-v=map]) .count b{font-size:1.25rem}body[data-v=news] #uses,body[data-v=news] .talk,body[data-v=news] .tm,body[data-v=nenmatsu] #uses,body[data-v=nenmatsu] .talk,body[data-v=nenmatsu] .tm,body[data-v=nenmatsu] #day{display:none}body[data-v=nenmatsu] .r1{min-height:44px}}
 @media(max-width:350px){#day{padding:0 4px;font-size:.875rem}h1{font-size:.9375rem}.ny b{display:none}.zm #zst,.key{font-size:.8125rem}.ord button{font-size:.8125rem;padding:0 2px}.count{font-size:1rem}#who{width:58px;height:58px}#flt span{display:none}}
 @media(min-width:900px){body{grid-template:"head head" auto "tabs map" auto "main map" minmax(0,1fr)/460px minmax(0,1fr)}
 .mapbox,body:not([data-v=map]) .mapbox{display:block;grid-area:map}body[data-v=map] main{display:block}body[data-v=map] #vlist{display:block}
@@ -126,7 +135,7 @@ header{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:ce
 .mapbox{display:flex;flex-direction:column}#scr{flex:1;min-height:0;height:auto}.cr{position:static;background:#fff}
 #few{background:var(--hd);padding:8px 0 10px}#few h2{font-size:.9375rem;padding:0 16px 5px}#few div{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 16px}#few div::-webkit-scrollbar{display:none}
 .fw{flex:none;border:0;border-radius:16px;background:#fff;min-height:52px;padding:5px 14px;text-align:left;font-weight:800;line-height:1.35;white-space:nowrap;max-width:270px;overflow:hidden;text-overflow:ellipsis}.fw small{display:block;font-size:.8125rem;font-weight:700;color:var(--sub)}.fw.o small{color:var(--blue)}
-#few h2{display:flex;justify-content:space-between;gap:12px}#few h2 span{font-size:.875rem;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nxl{display:flex;flex-direction:column;gap:6px;margin:0 0 14px}.nxl .fw{max-width:none}
+#few h2{white-space:nowrap;display:flex;justify-content:space-between;gap:12px}#few h2 span{font-size:.875rem;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nxl{display:flex;flex-direction:column;gap:6px;margin:0 0 14px}.nxl .fw{max-width:none}
 @media(max-width:899px){.talk{padding:0 16px 7px}body[data-v] #who{width:42px;height:42px}.talk{gap:8px}body:not([data-v=map]) #who{width:36px;height:36px}.count{font-size:1rem;line-height:1.35}.count b{font-size:1.3125rem}.count small{font-size:.8125rem}
 #uses button{min-height:48px;padding:3px 0;grid-template-columns:auto auto;column-gap:4px;justify-content:center;align-items:center;line-height:1.25}#uses span{grid-column:1/-1}#uses svg{grid-row:2;width:17px;height:17px}#uses small{grid-row:2;line-height:1.1}}@media(max-width:350px){#uses svg{display:none}#uses small{grid-column:1/-1;font-size:.75rem}}
 @media(min-width:900px){#few{display:none}.mapbox,body:not([data-v=map]) .mapbox{display:flex}}
@@ -141,6 +150,9 @@ header{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:ce
 .tri{display:grid;gap:10px;margin:10px 0 14px}.tri button{border:0;border-radius:20px;background:#fff;box-shadow:0 1px 3px #0000001f;padding:14px 16px;text-align:left;display:grid;grid-template-columns:50px minmax(0,1fr);gap:2px 12px;align-items:center}
 .tri .ic{grid-row:1/4}.tri em{font-style:normal;font-size:.8125rem;font-weight:700;color:#c93320}.tri b{font-size:1.1875rem;font-weight:800;line-height:1.3}.tri small{font-size:.9375rem;font-weight:500;color:var(--sub);line-height:1.4}
 #wipe{border:0;border-radius:18px;background:#e9efff;color:#1443c4;font-weight:700;min-height:44px;padding:0 14px;margin-left:6px}#bk{border:0;background:none;min-height:44px;padding:0;color:#1443c4;font-weight:700}.act [data-went][aria-pressed=true]{background:#dff3da;color:#1d5b1a}
+.ny .nyb{flex:none;min-height:50px;padding:0 4px 0 0;background:none;font-size:.8125rem;line-height:1.35;text-align:left;color:#1443c4}
+.nyt{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin:10px 0}.nyt button{border:0;border-radius:14px;background:#fff;min-height:54px;padding:3px 0;font-weight:800;line-height:1.3;box-shadow:0 1px 3px #0000001f}.nyt small{display:block;font-size:.75rem;color:var(--blue)}.nyt button[aria-pressed=true]{background:var(--blue);color:#fff}.nyt button[aria-pressed=true] small{color:#fff}
+#nyv .nxl{margin-top:10px}#nyv .fw{padding:9px 16px;white-space:normal;box-shadow:0 1px 3px #0000001f}#nyv .fw small{font-size:.9375rem}#nyv .fw .s2{font-weight:500;color:var(--sub)}
 </style>
 </head>
 <body data-v="map">
@@ -164,8 +176,9 @@ header{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:ce
     <div class="ord" role="group" aria-label="並び順"><button type="button" data-o="near" id="onear">駅に近い順</button><button type="button" data-o="late">遅くまで開いてる順</button></div>
     <div id="list"></div><p class="note">満席かどうかは分かりません。行く前に店へご確認ください。</p></section>
   <section id="vpick"><h2 id="ph">きょうの3軒</h2><div id="win" aria-live="polite"></div><button id="again" type="button">ほかの3軒にする</button></section>
+  <section id="vny"><h2>年末年始に開く店</h2><div id="nyv" aria-live="polite"></div></section>
   <section id="vnews"><h2>江坂の開店・閉店</h2><div id="nh"><h3>これから</h3><ul id="nf"></ul></div><h3>この1年</h3><ul id="nl"></ul>
-    <div class="about"><h3>このページについて</h3><p>江坂の店をすべて載せたものではありません。営業時間は各店の掲載ページや地域ニュースで調べたもので、日付は店ごとに書いています。地図の印は住所から置いた目安、距離は直線です。</p><p>用途は、店の種類と営業時間からこのページが分けた目安です。「ゆっくり」は予算5千円以上の店です。</p><p>広さは総席数で分けています。25席までが「こぢんまり」、26〜60席が「ふつう」、61席からが「広い」です。</p><p>「行った」と「きょうの3軒」の記録は、この端末の中だけに残ります。どこにも送りません。<button type="button" id="wipe">記録を消す</button></p><p>臨時休業や貸切、満席は反映されません。行く前に各店へご確認ください。</p><p>終電は江坂駅を出る時刻です（2025年10月時点）。帰る前に<a href="https://kensaku.osakametro.co.jp/timetable/subway/dia/station/25850/1019/1" target="_blank" rel="noopener">Osaka Metroの時刻表</a>でご確認ください。</p></div></section>
+    <div class="about"><h3>このページについて</h3><p>江坂の店をすべて載せたものではありません。営業時間は各店の掲載ページや地域ニュースで調べたもので、日付は店ごとに書いています。地図の印は住所から置いた目安、距離は直線です。</p><p>用途は、店の種類と営業時間からこのページが分けた目安です。「ゆっくり」は予算5千円以上の店です。</p><p>広さは総席数で分けています。25席までが「こぢんまり」、26〜60席が「ふつう」、61席からが「広い」です。</p><p>「行った」と「きょうの3軒」の記録は、この端末の中だけに残ります。どこにも送りません。<button type="button" id="wipe">記録を消す</button></p><p>臨時休業や貸切、満席は反映されません。行く前に各店へご確認ください。</p><p>終電は江坂駅を出る時刻で、平日も土・日・休日も同じです（2025年10月14日のダイヤを、2026年12月30日に確認）。帰る前にOsaka Metroの時刻表（<a href="https://kensaku.osakametro.co.jp/timetable/subway/dia/station/25850/1019/1" target="_blank" rel="noopener">なんば方面</a>、<a href="https://kensaku.osakametro.co.jp/timetable/subway/dia/station/25850/1019/2" target="_blank" rel="noopener">箕面萱野方面</a>）でご確認ください。</p></div></section>
 </main>
 <nav aria-label="画面の切り替え"><button type="button" data-v="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.500-7-11.500a7 7 0 0 1 14 0C19 14.500 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>地図</button><button type="button" data-v="list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>一覧</button><button type="button" data-v="pick" id="pick"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.500 8.500h.01M15.500 8.500h.01M12 12h.01M8.500 15.500h.01M15.500 15.500h.01"/></svg>おまかせ</button><button type="button" data-v="news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7zM10 20.500h4"/></svg>お知らせ</button></nav>
 <div id="toast" role="status" hidden></div>
@@ -280,7 +293,7 @@ const S=[
 {n:'うを七 西店',g:'魚料理・居酒屋',a:'豊津町10-27',l:[11.5,14],b:4,bl:'4千円前後',wk:[16,22.5],m:'定休日なし',seat:188,s:'禁煙',p:'カード可（QR不可）',tel:'06-6386-1510',at:'店の更新日は不明',old:1,ev:'w',u:HP+'strJ000019647/'},
 {n:'越後秘蔵麺 無尽蔵 江坂家店',g:'ラーメン',a:'豊津町9-40 カリーノ江坂B1',wk:[11,22,21.5],at:'店の更新日は不明',old:1,ev:'c',u:'https://www.navitime.co.jp/around/category/poi?address=27205062000&category=0304'},
 {n:'星乃珈琲店 カリーノ江坂店',g:'喫茶店・コーヒー',a:'豊津町9-40 カリーノ江坂1F',w:1,cafe:1,wk:[8,21,20.5],sp:{'2026-12-31':[8,19],'2027-01-01':null,'2027-01-02':null,'2027-01-03':[8,21,20.5]},s:'禁煙',p:'カード可',at:'2026年12月21日',ev:'o',u:'https://www.hoshinocoffee.com/shop.html',ul:'公式サイト'},
-{n:'コメダ珈琲店 江坂駅前店',g:'喫茶・コーヒー',a:'豊津町9-15 日本興業ビル1F',cafe:1,wk:[7,23],sp:{'2026-12-30':[7,23],'2026-12-31':[7,20],'2027-01-01':[7,20],'2027-01-02':[7,23],'2027-01-03':[7,23]},m:'休みなし・年末年始は時間短縮の日あり',s:'禁煙',tel:'06-6192-9595',at:'2026年12月30日',ev:'o',u:'https://www.komeda.co.jp/shop/detail.html?id=960',ul:'公式サイト'},
+{n:'コメダ珈琲店 江坂駅前店',g:'喫茶・コーヒー',a:'豊津町9-15 日本興業ビル1F',cafe:1,wk:[7,23],sp:{'2026-12-30':[7,23],'2026-12-31':[7,20],'2027-01-01':[7,20],'2027-01-02':[7,23],'2027-01-03':[7,23]},yo:'01-04',m:'休みなし・年末年始は時間短縮の日あり',s:'禁煙',tel:'06-6192-9595',at:'2026年12月30日',ev:'o',u:'https://www.komeda.co.jp/shop/detail.html?id=960',ul:'公式サイト'},
 {n:'スターバックス 江坂東急プラザオッツ店',g:'カフェ',a:'豊津町14-8',b:1,bl:'1千円以内',cafe:1,wk:[7.5,23],d:{6:[8,23],0:[8,22]},sp:{'2026-12-31':[7.5,21],'2027-01-01':[8,21],'2027-01-02':[8,22]},yo:'12-30 01-03 01-04',m:'不定休',p:'カード・電子マネー・QR可',tel:'06-6821-8411',at:'2026年12月30日',ev:'o',u:'https://store.starbucks.co.jp/detail-646/',ul:'公式サイト'},
 {n:'maison broun',g:'カフェ',a:'江坂町1-18-18 江坂パークビル別棟2F',cafe:1,wk:[12,17],m:'なし',at:'日付の記載なし',old:1,ev:'c',u:'https://hamoni.jp/area/osaka/suita/esaka/list/cafe-kissaten'},
 {n:'TRIP ROOM',g:'カフェ',a:'垂水町3-34-22 2F',cafe:1,wk:[11.5,16,15.5],d:{1:null,2:null},at:'日付の記載なし',old:1,ev:'c',u:'https://hamoni.jp/area/osaka/suita/esaka/list/cafe-kissaten'},
@@ -375,7 +388,9 @@ const GE=[['焼肉',/焼肉/,'やきにく'],['焼き鳥',/焼鳥|焼き鳥|や�
 const nz=v=>v.normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)).replace(/[\s・。]/g,'');
 let kw='';const hitkw=s=>{if(!kw)return true;const g=GE.find(q=>q[0]===kw),b=s.g+s.n;if(g)return g[1].test(b);return(s.nz??=nz(b+s.a+GE.filter(q=>q[1].test(b)).map(q=>q[0]+q[2]).join(''))).includes(nz(kw))};
 let use='',day0='',sig='';const clr=()=>{on.clear();use='';kw=''};
-const kind=(s,x)=>s.cafe?'カフェ':x.hd&&x.hd[0]<=15?'通し営業':x.l&&x.hd?'昼と夜':x.l?'昼だけ':x.hd?'夜だけ':'';const on=new Set();let win=null,sel=null,K=0,first=true,DAYS=[],openRow=null,ord='near',real=null,isnow=false,nowt=0;const TRAIN=[[23+56/60,'なんば方面','23:56'],[24+8/60,'箕面萱野方面','0:08']];
+const kind=(s,x)=>s.cafe?'カフェ':x.hd&&x.hd[0]<=15?'通し営業':x.l&&x.hd?'昼と夜':x.l?'昼だけ':x.hd?'夜だけ':'';const on=new Set();let win=null,sel=null,K=0,first=true,DAYS=[],openRow=null,ord='near',real=null,isnow=false,nowt=0;
+// 終電。平日も土・日・休日も同じ時刻（公式の時刻表を2026年12月30日に確認。2025年10月14日のダイヤ）
+const TRAIN=[[23+56/60,'なんば方面','23:56'],[24+8/60,'箕面萱野方面','0:08']];
 // 日付が変わった後も朝5時までは前の日の夜として扱う。その間は「翌」を付けない
 const late=()=>nowt>=24&&$('day').value==='0';
 const hm=t=>(t>=24&&!late()?'翌':'')+Math.floor(t%24)+':'+String(Math.round(t%1*60)).padStart(2,'0');
@@ -417,8 +432,14 @@ const rest=(m,D)=>{const q=D.iso.slice(5);return!m||q>='12-01'||q<='01-04'?m:m.s
 // 12/30〜1/4 のその日の状態。1=営業と分かっている 0=休み null=未確認
 const YE=D=>D.iso>='2026-12-30'&&D.iso<='2027-01-04';
 const dayst=(s,D)=>{const a=look(s,D,0),b=look(s,D,17);if(!a||a.st===3)return null;if(a.st===4)return 0;return!s.old&&(a.sure||b.sure&&b.h)?1:null};
+const opens=D=>S.filter(s=>dayst(s,D)===1).sort((a,b)=>near(a)-near(b));
 function nyrow(){const L=DAYS.map((D,i)=>({D,i})).filter(q=>q.i&&YE(q.D));$('ny').hidden=!L.length;
-  $('ny').innerHTML=L.length?`<b>年末年始に<br>開く店</b><div>${L.map(({D,i})=>`<button type="button" data-ny="${i}" aria-pressed="${$('day').value===String(i)}">${+D.iso.slice(8)}日<small>${S.filter(s=>dayst(s,D)===1).length}軒</small></button>`).join('')}</div>`:''}
+  $('ny').innerHTML=L.length?`<button type="button" class="nyb" data-nenmatsu>年末年始に<br>開く店 ›</button><div>${L.map(({D,i})=>`<button type="button" data-ny="${i}" aria-pressed="${$('day').value===String(i)}">${+D.iso.slice(8)}日<small>${opens(D).length}軒</small></button>`).join('')}</div>`:''}
+// 年末年始の画面。その日に営業を確かめた店だけを、時間つきで駅から近い順に
+let nyd=0;function nenmatsu(){const L=DAYS.map((D,i)=>({D,i})).filter(q=>YE(q.D));if(!L.length)return view(innerWidth<900?'map':'list');
+  const{D,i}=L.find(q=>q.i===nyd)||L[0];nyd=i;const O=opens(D),un=S.filter(s=>{const x=look(s,D,0);return x&&dayst(s,D)===null}).length,g=q=>hm(q[0])+'〜'+hm(q[1]);
+  const hrsof=s=>{const a=look(s,D,0),b=look(s,D,17),l=a.l&&a.ls?g(a.l):'',n=!b.lun&&b.hd&&b.sure?s.h24?'24時間':g(b.hd):'';return[l,n].filter(Boolean).join('、')+(a.l&&!a.ls?'（昼は未確認）':'')};
+  $('nyv').innerHTML=`<div class="nyt" role="group" aria-label="日にち">${L.map(q=>`<button type="button" data-nyd="${q.i}" aria-pressed="${q.i===i}">${+q.D.iso.slice(5,7)}/${+q.D.iso.slice(8)}<small>${DN[q.D.w]}・${opens(q.D).length}軒</small></button>`).join('')}</div><p class="note">公式サイトや予約サイトで、この日の営業を確かめた店です。売り切れや満席で早く閉まることがあります。</p><div class="nxl">${O.map(s=>`<button type="button" class="fw o" data-nys="${S.indexOf(s)}">${short(s)}<small>${hrsof(s)}</small><small class="s2">${s.g}・${where(s)}</small></button>`).join('')||'<p class="none">営業を確かめた店がまだありません。</p>'}</div>${un?`<p class="note">ほかに、この日の営業を確かめきれていない店が${un}軒あります。</p>`:''}${D.iso==='2026-12-31'?`<p class="note">${eve(D).replace('<br>','')}</p>`:''}`}
 let full=false;function row({s,x},D,t,only){const h=x.h,i=S.indexOf(s);
   const off=s.d?Object.keys(s.d).filter(k=>s.d[k]===null).map(k=>k==='7'?'祝':DN[k]).join('・'):'';
   const rg=(q,u)=>q&&hm(q[0])+'〜'+hm(q[1])+(u?'（要確認）':''),ye=(D.iso.slice(5)>='12-30'||D.iso.slice(5)<='01-04')&&!s.yo?.includes(D.iso.slice(5)),du=s.old||ye&&!(s.sp&&D.iso in s.sp);
@@ -463,6 +484,7 @@ function frame(){const c=$('scr'),W=c.clientWidth,H=c.clientHeight;if(!W||!H||se
   const seen=o=>{const x=o.s.x*K-c.scrollLeft,y=o.s.y*K-c.scrollTop;return x>20&&x<W-20&&y>20&&y<H-20},v=P.filter(seen).length;if(P.length>8?v>=6:v===P.length)return;
   P=P.map(o=>o.s).sort((a,b)=>near(a)-near(b)).slice(0,8);const box=[...P,...(me?[{x:me[0],y:me[1]}]:[{x:ST[0],y:ST[1]}])],X=box.map(q=>q.x),Y=box.map(q=>q.y),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);
   K=Math.max(W/MW,H/MH,Math.min(1.4,(W-130)/Math.max(1,x1-x0),(H-90)/Math.max(1,y1-y0)));pins(L);c.scrollLeft=(x0+x1)/2*K-W/2;c.scrollTop=(y0+y1)/2*K-H/2;sw=W;sh=H}
+const eve=D=>D.iso==='2026-12-31'?'<br>大晦日も終夜運転はありません。<a href="https://subway.osakametro.co.jp/guide/relief_service/2026_2027_nenmatsunenshi_dia.php" target="_blank" rel="noopener">Osaka Metroのお知らせ</a>':'';
 let stale=false;function draw(){const dt=cur().t<16;if(dt)NIGHT.forEach(k=>on.delete(k));else on.delete('lc');const{D,t,L}=calc(),n=L.filter(o=>o.x.st===0).length,q=L.filter(o=>o.x.st===.5).length;
   $('flash').hidden=D.iso>'2026-12-30';
   nyrow();if($('kw').value!==kw&&document.activeElement!==$('kw'))$('kw').value=GE.some(q=>q[0]===kw)?'':kw;document.querySelectorAll('#find button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===kw));$('kwp').hidden=!kw;$('kwp').textContent=`「${kw}」でさがし中 ×`;
@@ -470,10 +492,10 @@ let stale=false;function draw(){const dt=cur().t<16;if(dt)NIGHT.forEach(k=>on.de
   document.querySelectorAll('#hr button').forEach(b=>b.setAttribute('aria-pressed',!isnow&&+b.dataset.t===t));$('now').setAttribute('aria-pressed',isnow);
   const A=L.filter(o=>o.x.st<2),B=L.filter(o=>o.x.st>=2);
   const NX=n<=4?nxt(D,t):'';
-  stale=innerWidth<900&&document.body.dataset.v!=='list';if(!stale)$('list').innerHTML=(NX&&!n?`<h3 class="gh">次に開く店</h3><div class="nxl">${NX}</div>`:'')+([[o=>o.x.st===0,'開いてる店',''],[o=>o.x.st===.5,'営業を確かめきれていない店','営業時間か年末年始の休みが未確認です。電話ボタンのある店は、行く前に確かめられます。'],[o=>o.x.st>=1,'このあと開く店・予約の店','']].map(([f,h,n])=>{const G=A.filter(f);return G.length?`<h3 class="gh">${h} ${G.length}軒${n?`<small>${n}</small>`:''}</h3>`+G.map(o=>row(o,D,t)).join(''):''}).join('')||'<p class="none">この条件で開いている店がありません。ほかの用途か時刻を押してみてください。</p>')+(B.length?`<details class="more"${mo||B.some(o=>S.indexOf(o.s)===openRow)?' open':''}><summary>休み・閉店後・時間未確認の${B.length}軒も見る</summary>${B.map(o=>row(o,D,t)).join('')}</details>`:'');
+  stale=innerWidth<900&&document.body.dataset.v!=='list';if(!stale)$('list').innerHTML=(NX&&!n?`<h3 class="gh">次に開く店</h3><div class="nxl">${NX}</div>`:'')+([[o=>o.x.st===0,'開いてる店',''],[o=>o.x.st===.5,'営業を確かめきれていない店',(YE(D)?'営業時間か年末年始の休み':'営業時間')+'が未確認です。電話ボタンのある店は、行く前に確かめられます。'],[o=>o.x.st>=1,'このあと開く店・予約の店','']].map(([f,h,n])=>{const G=A.filter(f);return G.length?`<h3 class="gh">${h} ${G.length}軒${n?`<small>${n}</small>`:''}</h3>`+G.map(o=>row(o,D,t)).join(''):''}).join('')||'<p class="none">この条件で開いている店がありません。ほかの用途か時刻を押してみてください。</p>')+(B.length?`<details class="more"${mo||B.some(o=>S.indexOf(o.s)===openRow)?' open':''}><summary>休み・閉店後・時間未確認の${B.length}軒も見る</summary>${B.map(o=>row(o,D,t)).join('')}</details>`:'');
   $('onear').textContent=me?'現在地に近い順':'駅に近い順';
   document.querySelectorAll('.ord button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===ord));
-  const left=TRAIN.filter(q=>q[0]>(real??t));$('train').hidden=t<21;$('train').textContent=left.length?'終電　'+left.map(q=>q[1]+' '+q[2]).join('　')+(left[0][0]-(real??t)<3?'　あと'+dur(left[0][0]-(real??t)):'')+(D.iso.slice(5)==='12-31'?'（大晦日は変わることがあります）':''):'終電は終わっています。始発は5時台です。';
+  const left=TRAIN.filter(q=>q[0]>(real??t));$('train').hidden=t<21;$('train').innerHTML=left.length?'終電　'+left.map(q=>q[1]+' '+q[2]).join('　')+(left[0][0]-(real??t)<3?'　あと'+dur(left[0][0]-(real??t)):'')+eve(D):'終電は終わっています。始発は5時台です。'+eve(D);
   document.querySelectorAll('#chips button').forEach(b=>{b.setAttribute('aria-pressed',on.has(b.dataset.k));b.hidden=dt?NIGHT.includes(b.dataset.k):b.dataset.k==='lc'});$('flt').classList.toggle('on',on.size>0);fltx();
   $('again').hidden=!win?.T?.length||!!win.s;
   if(win)$('win').innerHTML=!win.s?win.T?.length?`<p class="note">毎日かわる3軒。行った店は2週間お休みします。</p><div class="tri">${win.T.map(o=>`<button type="button" data-tri="${S.indexOf(o.s)}">${icon(o.s)}<em>${o.w}</em><b>${short(o.s)}</b><small>${o.s.g}<br>${where(o.s)}・${state(o.s,o.x)}${yen(o.s,t)?'・'+yen(o.s,t):''}${o.x.st?'・要確認':''}</small></button>`).join('')}</div>`:'<p class="none">この条件で開いている店がありません。時刻か条件を変えてください。</p>':`<button type="button" id="bk">‹ きょうの3軒にもどる</button><ol class="plan"><li><time>${hm(t)}</time><div><b>${win.s.n}</b>${win.s.g}・${where(win.s)}・${hm(win.x.h[1])}まで${win.x.st?'（営業は要確認）':''}${facts(win.s)}${acts(win.s,`<button type="button" data-map="${S.indexOf(win.s)}">地図で見る</button>`)}</div></li>${win.b?`<li><time>${hm(win.b.t2)}ごろ</time><div><b>${win.b.o.n}</b>${win.b.o.g}・${win.b.m?'1軒目から'+win.b.m+'m':'1軒目と同じビル'}・${hm(win.b.x.h[1])}まで${facts(win.b.o)}${acts(win.b.o,`<button type="button" data-map="${S.indexOf(win.b.o)}">地図で見る</button>`).replace('data-copy','data-t="'+win.b.t2+'" data-copy')}</div></li>`:''}${trn(win.b?win.b.t2:t)?`<li><time>終電</time><div class="tr">${trn(win.b?win.b.t2:t)}</div></li>`:''}</ol>`;
@@ -500,18 +522,20 @@ function pins(L){if(!$('scr').clientWidth)return;const w=MW*K,h=MH*K,cv=$('cv');
 function pan(x,y){const c=$('scr');c.scrollLeft=x*K-c.clientWidth/2;c.scrollTop=y*K-c.clientHeight/2}
 function zoom(m){const c=$('scr'),x=(c.scrollLeft+c.clientWidth/2)/K,y=(c.scrollTop+c.clientHeight/2)/K;K=Math.max(Math.max(.55,Math.min(1,c.clientWidth/MW)),Math.min(2.6,K*m));pins(calc().L);pan(x,y)}
 let pk=null;function aim(s){pk=s;sel=s.x+','+s.y;pins(calc().L);pan(s.x,s.y)}
-function view(v){document.body.dataset.v=v;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));$('main').scrollTop=0;if(v==='pick'&&!win)choose();if(v==='list'&&stale)draw();if(v==='map'){K=Math.max(K,1,$('scr').clientWidth/MW);pins(calc().L);const s=sel?sel.split(',').map(Number):[ST[0],ST[1]+20];pan(s[0],s[1]);sw=$('scr').clientWidth;sh=$('scr').clientHeight;frame()}}
+function view(v){document.body.dataset.v=v;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===(v==='nenmatsu'?'list':v)));$('main').scrollTop=0;if(v==='nenmatsu')return nenmatsu();if(v==='pick'&&!win)choose();if(v==='list'&&stale)draw();if(v==='map'){K=Math.max(K,1,$('scr').clientWidth/MW);pins(calc().L);const s=sel?sel.split(',').map(Number):[ST[0],ST[1]+20];pan(s[0],s[1]);sw=$('scr').clientWidth;sh=$('scr').clientHeight;frame()}}
 function show(i){view('list');clr();openRow=i;draw();aim(S[i]);const e=document.querySelector(`details.w[data-i="${i}"]`);if(e){e.scrollIntoView({block:'center'});e.querySelector('summary').focus({preventScroll:true})}}
 function say(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>$('toast').hidden=true,2600)}
 function second(s){const{D,t}=cur(),t2=Math.ceil((t+1.5)*2)/2;if(s.cafe||t<15.5||t2>24)return null;
   const L=S.filter(o=>o!==s&&!o.old&&!o.cafe&&!o.np&&!o.to).map(o=>({o,t2,x:look(o,D,t2),m:Math.round(Math.hypot(o.x-s.x,o.y-s.y)*.981/10)*10})).filter(q=>q.x&&q.x.st===0&&q.x.h[1]-t2>=1&&F.every(([k,,f])=>!on.has(k)||!['one','cheap','ns','ys'].includes(k)||f(q.o,q.x)));
   const c=L.filter(q=>q.o.bar),z=(c.length?c:L).sort((a,b)=>a.m-b.m).slice(0,3);return z[Math.floor(Math.random()*z.length)]||null}
 const trn=t=>t<17?'':TRAIN.filter(q=>q[0]>t).map(q=>q[1]+' '+q[2]).join('、');
-function reset(){const n=clock();$('day').innerHTML=DAYS.map((q,i)=>`<option value="${i}">${q.s}</option>`).join('');$('time').value=n.t;real=n.real;nowt=n.t;day0=DAYS[0].iso;$('now').textContent='いま '+hm(n.t);isnow=true;win=null;draw();$('times').scrollLeft=0}
+function reset(){const n=clock();$('day').innerHTML=DAYS.map((q,i)=>`<option value="${i}">${q.s}</option>`).join('');$('time').value=n.t;real=n.real;nowt=n.t;day0=DAYS[0].iso;$('now').textContent='いま '+hm(n.t);isnow=true;win=null;draw();news();$('times').scrollLeft=0;if(document.body.dataset.v==='nenmatsu')nenmatsu()}
 S.forEach(s=>{[s.x,s.y]=POS[s.n];s.z=/^(江の木町|広芝町|南金田)/.test(s.a)?'南':ST[1]-s.y>2*Math.abs(s.x-ST[0])?'北':s.a.startsWith('豊津町')?'西':'東';s.d0=Math.hypot(s.x-ST[0],s.y-ST[1]);s.m2=Math.max(50,Math.round(Math.hypot(s.x-ST[0],s.y-ST[1])*.981/50)*50)});
 const hrs=()=>{const d0=$('day').value==='0';$('now').hidden=!d0;$('hr').innerHTML=(d0?[...Array(6)].map((_,i)=>Math.floor(nowt)+1+i):[...Array(21)].map((_,i)=>i+8)).filter(t=>t<29).map(t=>`<button type="button" data-t="${t}">${t>23?(d0&&nowt>=24?'':'翌')+(t-24):t}時</button>`).join('')};
 $('chips').innerHTML=F.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="false">${l}</button>`).join('');
-const nd=new Date(Date.now()+324e5).toISOString().slice(0,10),nw=a=>a.map(([d,k,n,p,u])=>`<li><time>${d}</time><b><span class="k${k==='閉店'?' c':k==='改装'?' m':''}">${k}</span>${n}</b><div><p>${p} <a href="${u}" target="_blank" rel="noopener">くわしい記事</a></p></div></li>`).join('');const nx=NEWS.filter(x=>x[5]&&x[5]>=nd);$('nf').innerHTML=nw(nx);$('nh').hidden=!nx.length;$('nl').innerHTML=nw(NEWS.filter(x=>!(x[5]&&x[5]>=nd)));
+const nw=a=>a.map(([d,k,n,p,u])=>`<li><time>${d}</time><b><span class="k${k==='閉店'?' c':k==='改装'?' m':''}">${k}</span>${n}</b><div><p>${p} <a href="${u}" target="_blank" rel="noopener">くわしい記事</a></p></div></li>`).join('');
+function news(){const nd=DAYS[0].iso,go=x=>x[5]&&x[5]>=nd,nx=NEWS.filter(go);$('nf').innerHTML=nw(nx);$('nh').hidden=!nx.length;
+  $('nl').innerHTML=nw(NEWS.filter(x=>!go(x)).map(x=>x[5]&&x[1]==='閉店'?[x[0],x[1],x[2],x[3].replace('営業を終えます','閉店しました'),x[4]]:x))}
 $('day').onchange=()=>{if($('day').value==='0'&&(+$('time').value<=nowt||+$('time').value>nowt+6)){reset();return auto()}if($('day').value!=='0'){const t=+$('time').value;$('time').value=Math.max(8,Math.floor(t))}$('time').oninput();const a=document.querySelector('#hr [aria-pressed=true]');if(a)$('times').scrollLeft=a.offsetLeft-$('times').offsetLeft-16};
 $('time').oninput=()=>{win=null;real=null;isnow=false;draw();auto()};$('hr').onclick=e=>{const b=e.target.closest('button');if(b){$('time').value=b.dataset.t;$('time').oninput()}};
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)view(b.dataset.v)};$('sel').onclick=e=>{if(e.target.closest('.x')){sel=null;pins(calc().L)}};$('now').onclick=()=>{reset();auto()};
@@ -557,6 +581,9 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]'),c=e.
   const fw=e.target.closest('[data-few]');if(fw){const s=S[fw.dataset.few];if(document.body.dataset.v==='map'||innerWidth>=900){sel=s.x+','+s.y;draw();aim(s)}else show(S.indexOf(s))}
   const wt=e.target.closest('[data-went]');if(wt){const s=S[wt.dataset.went],m=mem('went');if(went(s,DAYS[0])===0)delete m[s.n];else m[s.n]=DAYS[0].iso;mem('went',m);wt.outerHTML=wb(s)}
   if(e.target.closest('#wipe')){try{localStorage.removeItem('doko.went');localStorage.removeItem('doko.shown')}catch{}say('この端末の記録を消しました');win=null;draw()}
+  if(e.target.closest('[data-nenmatsu]')){nyd=0;view('nenmatsu')}
+  const yd=e.target.closest('[data-nyd]'),ys=e.target.closest('[data-nys]');if(yd){nyd=+yd.dataset.nyd;nenmatsu();document.querySelector(`[data-nyd="${nyd}"]`)?.focus()}
+  if(ys){clr();if(nyd){$('day').value=nyd;if(+$('time').value>23)$('time').value=18;$('day').onchange()}else if($('day').value!=='0'){reset()}show(+ys.dataset.nys)}
   if(e.target.closest('[data-ml]')){view('list');const h=[...document.querySelectorAll('#list .gh')].at(-1);h?.scrollIntoView()}
   if(e.target.closest('[data-news]')){e.preventDefault();view('news')}
   if(c){const s=S[c.dataset.copy],{D,t}=cur(),m=`${D.s} ${hm(+c.dataset.t||t)}、江坂の「${s.n}」どう？\n${s.g}${yen(s,t)?'・'+yen(s,t):''}\n${gm(s)}`;navigator.clipboard.writeText(m).then(()=>say('誘う文をコピーしました'),()=>say('コピーできませんでした'))}});
@@ -568,9 +595,9 @@ function tick(){const n=clock();if(DAYS[0].iso!==day0||!isnow&&$('day').value===
 setInterval(tick,5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 // 地図は軽い絵を先に出し、細かい絵は後から
 addEventListener('load',()=>setTimeout(()=>{const i=new Image();i.onload=()=>$('cv').classList.add('hd');i.src='map.webp?3'},50));
-{const v=/[?&]v=(list|pick|news)\b/.exec(location.search)||/-(list|pick|news)\b/.exec(location.hash);if(v&&innerWidth<900)document.body.dataset.v=v[1]}
+{const v=/[?&]v=(list|pick|news|nenmatsu)\b/.exec(location.search)||/[-#](list|pick|news|nenmatsu)\b/.exec(location.hash);if(v&&innerWidth<900)document.body.dataset.v=v[1]}
 K=Math.max(1,$('scr').clientWidth/MW);reset();view(innerWidth<900?document.body.dataset.v:'list');
-// 条件つきリンク: ?day=mon&t=23&f=one,bar&v=list または #mon-23-one-list。知らない値は無視する
+// 条件つきリンク: ?v=nenmatsu は年末年始の画面(1/5の朝5時からは普通の画面)。?day=mon&t=23&f=one,bar&v=list または #mon-23-one-list。知らない値は無視する
 function link(){let q=[];try{const p=new URLSearchParams(location.search);q=[p.get('day'),p.get('t'),...(p.get('f')||'').split(','),p.get('v')];if(location.hash)q.push(...decodeURIComponent(location.hash.slice(1)).split('-'))}catch{}
   q=q.filter(Boolean).map(v=>v.trim().toLowerCase());if(!q.length)return;
   const W=['sun','mon','tue','wed','thu','fri','sat'],d=q.find(v=>W.includes(v)),n=q.find(v=>/^\d{1,2}(\.\d+)?$/.test(v)&&+v<29);
@@ -579,9 +606,10 @@ function link(){let q=[];try{const p=new URLSearchParams(location.search);q=[p.g
   if(go){$('day').value=i;$('time').value=h;isnow=false;real=null}
   for(const v of q){const f=F.find(o=>o[0]===v);if(f){on.add(v);on.delete({ns:'ys',ys:'ns',small:'big',big:'small'}[v])}else if(Object.hasOwn(USE,v))use=v}
   if(on.size)chips(false);win=null;draw();const a=document.querySelector('#hr [aria-pressed=true]');if(a)$('times').scrollLeft=a.offsetLeft-$('times').offsetLeft-16;
-  const v=q.find(v=>['map','list','pick','news'].includes(v));if(v&&!(v==='map'&&innerWidth>=900))view(v)}
+  const v=q.find(v=>['map','list','pick','news','nenmatsu'].includes(v));if(v&&!(v==='map'&&innerWidth>=900))view(v)}
 link();addEventListener('hashchange',()=>{clr();chips(true);reset();link()});
 sw=$('scr').clientWidth;sh=$('scr').clientHeight;const ro=new ResizeObserver(()=>{const c=$('scr'),w=c.clientWidth,q=c.clientHeight;if(!w||!q)return;if(!sw||!sh){K=Math.max(K,w/MW);pins(calc().L);pan(ST[0],ST[1]+20)}else{c.scrollLeft-=(w-sw)/2;c.scrollTop-=(q-sh)/2}sw=w;sh=q;const m=$('scr').clientWidth/MW;if(m>K){K=m;pins(calc().L);pan(...ST)}});ro.observe($('scr'));
 }</script>
+<noscript><p style="padding:16px">江坂駅まわりのランチ、居酒屋、カフェ、深夜や年末年始に営業する店を、いまの時刻で探せるページです。見るにはブラウザのJavaScriptを使える設定にしてください。</p></noscript>
 </body>
 </html>

@@ -462,7 +462,10 @@ const state=(s,x)=>s.old?'営業は未確認':s.h24&&x.st<1&&x.h[1]-x.h[0]>=24?'
 const wb=s=>{const g=went(s,DAYS[0]);return`<button type="button" data-went="${S.indexOf(s)}" aria-pressed="${g===0}">${g===0?'きょう行った ✓':g?g+'日前に行った':'行った'}</button>`};
 const EV={o:'公式サイトで確認',n:'地域ニュースなどの記事で確認',r:'予約サイトで確認（店が最近の予定を入れている）',w:'予約サイトの掲載だけで確認。移転や休みが反映されていないことがあります',c:'紹介記事やまとめページで確認。古いことがあります',l:'現地で、営業しているのを確認。営業時間は掲載ページによるので、変わっていることがあります'};
 // いまの時刻で、電話してよいか。''=営業時間中。時間の分からない店は、夜21時〜朝10時だけ止める
-const shutnow=s=>{const x=look1(s,DAYS[0],nowt),q=s.old||x&&!x.sure;if(!x)return'営業を終えた店です。';if(x.st<1||x.st===1.5||x.st===2)return'';if(x.st===3)return nowt>=10&&nowt<21?'':'営業時間が分かっていない店です。';return x.st===4?'きょうは休み'+(s.old?'のはずです。':'です。'):x.st===1?`いまは営業時間外${q?'のはずです':'です'}（${hm(x.h[0])}から）。`:`きょうの営業は${q?'終わっているはずです':'終わりました'}。`};
+// 次に開く日と時刻。途中に時間の分からない日があれば、書かない
+const nextopen=s=>{if(s.old)return'';for(let i=0;i<DAYS.length;i++){const D=DAYS[i],a=look1(s,D,0);if(!a)return'';if(a.st===4)continue;const c=[];if(a.l)c.push([a.l[0],a.ls]);if(a.hd){const b=look1(s,D,a.hd[0]);c.push([a.hd[0],!b.lun&&b.sure])}
+  const n=c.sort((p,q)=>p[0]-q[0]).find(q=>i||q[0]>nowt);if(n){if(!n[1])return'';const k=i-(DAYS[0].nt?1:0);return`次に開くのは、${k===0?'きょう ':k===1?'あした ':''}${+D.iso.slice(5,7)}/${+D.iso.slice(8)}（${DN[D.w]}）${hm(n[0])}の予定です。`}if(a.hd===undefined)return''}return''};
+const shutnow=s=>{const x=look1(s,DAYS[0],nowt),q=s.old||x&&!x.sure;if(!x)return'営業を終えた店です。';if(x.st<1||x.st===1.5||x.st===2)return'';if(x.st===3)return nowt>=10&&nowt<21?'':'営業時間が分かっていない店です。';const nx=nextopen(s);if(DAYS[0].nt)return`いまは営業時間外${q&&x.st!==4?'のはずです':'です'}。${nx}`;return x.st===4?'きょうは休み'+(s.old?'のはずです。':'です。')+nx:x.st===1?`いまは営業時間外${q?'のはずです':'です'}（${hm(x.h[0])}から）。`:`きょうの営業は${q?'終わっているはずです':'終わりました'}。${nx}`};
 const zl=z=>/分かっていない/.test(z)?'夜間':/休み/.test(z)?'休み':'時間外';
 const tel=(s,c='')=>{if(!s.tel)return'';const z=shutnow(s);return`<a class="${c}${z?' tz':''}" data-tel="${S.indexOf(s)}" href="tel:${s.tel}">電話 ${s.tel}${z?`<small>${zl(z)}</small>`:''}</a>`};
 // 時間外に電話を押したら、かける前に知らせる
@@ -494,7 +497,7 @@ function nyall(){if(document.body.dataset.v!=='nenmatsu')$('nyv').innerHTML=DAYS
 let nyd=0;function nenmatsu(){const L=DAYS.map((D,i)=>({D,i})).filter(q=>YE(q.D));if(!L.length)return view(innerWidth<900?'map':'list');
   const{D,i}=L.find(q=>q.i===nyd)||L[0];nyd=i;const rk=s=>{if(i)return 0;const x=look(s,D,nowt);return x.st===0||x.st===1.5?0:x.st===1||x.st===.5?1:2},O=opens(D).map(s=>[s,rk(s)]).sort((a,b)=>a[1]-b[1]).map(q=>q[0]),un=nyun(D),g=q=>hm(q[0])+'〜'+hm(q[1]);
   const hrsof=s=>{const a=look(s,D,0),b=look(s,D,17),l=a.l&&a.ls?g(a.l):'',n=!b.lun&&b.hd&&b.sure?s.h24&&b.hd[1]-b.hd[0]>=24?'24時間':g(b.hd):'';return[l,n].filter(Boolean).join('、')+(a.l&&!a.ls?'（昼は未確認）':'')};
-  $('nyv').innerHTML=`<div class="nyt" role="group" aria-label="日にち">${L.map(q=>`<button type="button" data-nyd="${q.i}" aria-pressed="${q.i===i}">${+q.D.iso.slice(5,7)}/${+q.D.iso.slice(8)}<small>${DN[q.D.w]}・${opens(q.D).length}軒</small></button>`).join('')}</div><div class="nyh" role="group" aria-label="地図に出す時刻">地図に出す時刻${[[12,'昼12時'],[19,'夜19時']].map(([h,n])=>`<button type="button" data-nyh="${h}" aria-pressed="${!isnow&&+$('day').value===nyd&&+$('time').value===h}">${n}</button>`).join('')}</div>${nyt(D,O,un)}<div class="nxl">${O.map(s=>`<div class="nyc${rk(s)>1?' dn':''}"><button type="button" class="fw o${rk(s)>1?' dn':''}" data-nys="${S.indexOf(s)}">${short(s)}<small>${hrsof(s)}</small><small class="s2">${i?'':`<b class="k${rk(s)}">${['いま開いてる','このあと開く','きょうは終わりました'][rk(s)]}</b> `}${s.g}・${where(s)}</small></button>${two(s,'data-nym')}</div>`).join('')||'<p class="none">営業を確かめた店がまだありません。</p>'}</div><p class="note">公式サイトや予約サイトで、この日の営業を確かめた店だけです。</p>${D.iso==='2026-12-31'?`<p class="note">${eve(D).replace('<br>','')}</p>`:''}`}
+  $('nyv').innerHTML=`<div class="nyt" role="group" aria-label="日にち">${L.map(q=>`<button type="button" data-nyd="${q.i}" aria-pressed="${q.i===i}">${+q.D.iso.slice(5,7)}/${+q.D.iso.slice(8)}<small>${DN[q.D.w]}・${opens(q.D).length}軒</small></button>`).join('')}</div><div class="nyh" role="group" aria-label="地図に出す時刻">地図に出す時刻${[[12,'昼12時'],[19,'夜19時']].map(([h,n])=>`<button type="button" data-nyh="${h}" aria-pressed="${!isnow&&+$('day').value===nyd&&+$('time').value===h}">${n}</button>`).join('')}</div>${nyt(D,O,un)}<div class="nxl">${O.map(s=>`<div class="nyc${rk(s)>1?' dn':''}"><button type="button" class="fw o${rk(s)>1?' dn':''}" data-nys="${S.indexOf(s)}">${short(s)}<small>${hrsof(s)}</small><small class="s2">${i?'':`<b class="k${rk(s)}">${['いま開いてる','このあと開く','営業は終わりました'][rk(s)]}</b> `}${s.g}・${where(s)}</small></button>${two(s,'data-nym')}</div>`).join('')||'<p class="none">営業を確かめた店がまだありません。</p>'}</div><p class="note">公式サイトや予約サイトで、この日の営業を確かめた店だけです。</p>${D.iso==='2026-12-31'?`<p class="note">${eve(D).replace('<br>','')}</p>`:''}`}
 let full=false;function row({s,x},D,t,only){const h=x.h,i=S.indexOf(s);
   const off=s.d?Object.keys(s.d).filter(k=>s.d[k]===null).map(k=>k==='7'?'祝':DN[k]).join('・'):'';
   const rg=(q,u)=>q&&hm(q[0])+'〜'+hm(q[1])+(u?'（要確認）':''),ye=(D.iso.slice(5)>='12-30'||D.iso.slice(5)<='01-04')&&!s.yo?.includes(D.iso.slice(5)),du=s.old||ye&&!(s.sp&&D.iso in s.sp);
@@ -533,8 +536,9 @@ const maybe=(D,t)=>S.filter(s=>hitkw(s)&&(!use||USE[use][1](s,Math.max(t,17)))&&
 const nxt=(D,t)=>upcoming(D,t).map(q=>`<button type="button" class="fw" data-few="${S.indexOf(q.s)}">${short(q.s)}<small>${q.w}・${where(q.s)}</small></button>`).join('');
 // 12/30〜1/4は、最初の画面に年末年始の入口を出す
 const gounk=()=>{view('list');const e=document.querySelector('.gh.uh');if(e)e.scrollIntoView({block:'start'})};
-function hint(){const h=$('hint'),q=DAYS[0];h.hidden=!YE(q);h.textContent=YE(q)&&q.iso>'2026-12-30'?`きょう ${+q.iso.slice(5,7)}/${+q.iso.slice(8)} に開く店、確かめた${opens(q).length}軒を見る ›`:'年末年始に開く店を、日ごとに見る ›'}
-$('hint').onclick=()=>{nyd=0;view('nenmatsu')};
+const ny0=()=>DAYS[0].nt&&YE(DAYS[1])?1:0;
+function hint(){const h=$('hint'),q=DAYS[DAYS[0].nt?1:0];h.hidden=!YE(q);h.textContent=YE(q)&&q.iso>'2026-12-30'?`きょう ${+q.iso.slice(5,7)}/${+q.iso.slice(8)} に開く店、確かめた${opens(q).length}軒を見る ›`:'年末年始に開く店を、日ごとに見る ›'}
+$('hint').onclick=()=>{nyd=ny0();view('nenmatsu')};
 function few(D,t,L){const O=L.filter(o=>o.x.st===0),n=$('few').hidden=O.length>4;if(n)return;const N=nxt(D,t),u=upcoming(D,t)[0],m=u&&u.i===DAYS.indexOf(D)&&!u.u?0:maybe(D,t);
   $('few').innerHTML=`<h2>${O.length?'開いてる店':'次に開く店'}${m?`<span>このあと開くか未確認 ${m}軒</span>`:O.length&&u?`<span>次は ${u.w.replace('から','')} ${short(u.s)}</span>`:''}</h2><div>${O.map(({s,x})=>`<button type="button" class="fw o" data-few="${S.indexOf(s)}">${short(s)}<small>${state(s,x)}・${where(s)}</small></button>`).join('')}${m?`<button type="button" class="fw m" data-ml>未確認の${m}軒を見る<small>一覧の「このあと開く店」へ</small></button>`:''}${N}</div>`}
 // 開いてる店が画面に入っていなければ、入る位置と縮尺に直す
@@ -658,7 +662,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]'),c=e.
   const wt=e.target.closest('[data-went]');if(wt){const s=S[wt.dataset.went],m=mem('went');if(went(s,DAYS[0])===0)delete m[s.n];else m[s.n]=DAYS[0].iso;mem('went',m);const w=wt.parentNode;wt.outerHTML=wb(s);w.querySelector(`[data-went="${S.indexOf(s)}"]`)?.focus({preventScroll:true})}
   if(e.target.closest('#wipe')){try{localStorage.removeItem('doko.went');localStorage.removeItem('doko.shown')}catch{}say('この端末の記録を消しました');win=null;draw()}
   if(e.target.closest('[data-uk]'))gounk();
-  if(e.target.closest('[data-nenmatsu]')){nyd=0;view('nenmatsu')}
+  if(e.target.closest('[data-nenmatsu]')){nyd=ny0();view('nenmatsu')}
   const yd=e.target.closest('[data-nyd]'),ys=e.target.closest('[data-nys]');if(yd){nyd=+yd.dataset.nyd;if(innerWidth>=900)nymap();nenmatsu();document.querySelector(`[data-nyd="${nyd}"]`)?.focus()}
   const yh=e.target.closest('[data-nyh]');if(yh){nymap(+yh.dataset.nyh);nenmatsu();document.querySelector(`[data-nyh="${yh.dataset.nyh}"]`)?.focus()}
   const ym=e.target.closest('[data-nym]');if(ym){const s=S[ym.dataset.nym];clr();if(nyd){$('day').value=nyd;$('day').onchange();const x=look(s,DAYS[nyd],+$('time').value);if(x&&x.st>=1&&x.st!==1.5){const o=[x.hd,x.l].find(q=>q);if(o){$('time').value=Math.ceil(o[0]);$('time').oninput()}}}else if($('day').value!=='0')reset();
@@ -669,7 +673,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]'),c=e.
   if(c){const s=S[c.dataset.copy],{D,t}=cur(),m=`${D.s} ${hm(+c.dataset.t||t)}、江坂の「${s.n}」どう？\n${s.g}${yen(s,t)?'・'+yen(s,t):''}\n${gm(s)}`;navigator.clipboard.writeText(m).then(()=>say('誘う文をコピーしました'),()=>say('コピーできませんでした'))}});
 // 時計: 開いたままでも「いま」が進み、選んだ時刻が過ぎたら「いま」に戻る。店の状態が変わったときだけ描き直す
 function tick(){const n=clock();if(DAYS[0].iso!==day0||!isnow&&$('day').value==='0'&&+$('time').value<=n.t){reset();nyall();return auto()}
-  if(n.t===nowt)return;nowt=n.t;$('now').textContent='いま '+hm(n.t);
+  if(n.t===nowt)return;nowt=n.t;DAYS.forEach((q,i)=>{const o=$('day').options[i];if(o&&o.text!==q.s)o.text=q.s});$('now').textContent='いま '+hm(n.t);
   if(isnow){real=n.real;$('time').value=n.t;if(win?.s){const x=look(win.s,DAYS[0],n.t);if(!x||x.st>=1)win=null}else if(win?.T?.some(o=>{const x=look(o.s,DAYS[0],n.t);return!x||x.st>=1}))win=null}
   const g=Math.floor(n.t*6)+S.map(s=>look(s,DAYS[0],n.t)?.st).join();if(g!==sig){sig=g;draw();auto();if(document.body.dataset.v==='nenmatsu')nenmatsu()}}
 setInterval(tick,5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});

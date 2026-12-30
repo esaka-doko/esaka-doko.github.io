@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>江坂どこいく？｜江坂駅でいま開いてる店（ランチ・居酒屋・深夜・年末年始）</title>
-<meta name="description" content="江坂駅まわりで、いま営業している店が地図と一覧で分かります。平日のランチと定食、夜の居酒屋、深夜まで開いてる店、カフェまで。12/30〜1/4の年末年始に営業する店も日ごとに見られます。電話番号、終電、開店・閉店の知らせも。">
+<title>江坂の年末年始 大晦日・元日・正月に開いてる店（ランチ・居酒屋・深夜）｜江坂どこいく？</title>
+<meta name="description" content="江坂駅まわりで、年末年始に営業を確かめた店を日ごとに載せています。大晦日の居酒屋、元日や正月のランチ、深夜まで開いてる店、カフェも時間つき。確かめきれていない店は「未確認」と書いています。地図、電話番号、終電も。">
 <link rel="canonical" href="https://esaka-doko.github.io/">
-<meta property="og:title" content="江坂どこいく？｜江坂駅でいま開いてる店（ランチ・居酒屋・深夜・年末年始）">
-<meta property="og:description" content="江坂駅まわりで、いま営業している店が地図と一覧で分かります。平日のランチと定食、夜の居酒屋、深夜まで開いてる店、カフェまで。12/30〜1/4の年末年始に営業する店も日ごとに見られます。電話番号、終電、開店・閉店の知らせも。">
+<meta property="og:title" content="江坂の年末年始 大晦日・元日・正月に開いてる店（ランチ・居酒屋・深夜）｜江坂どこいく？">
+<meta property="og:description" content="江坂駅まわりで、年末年始に営業を確かめた店を日ごとに載せています。大晦日の居酒屋、元日や正月のランチ、深夜まで開いてる店、カフェも時間つき。確かめきれていない店は「未確認」と書いています。地図、電話番号、終電も。">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:site_name" content="江坂どこいく？">
 <meta property="og:url" content="https://esaka-doko.github.io/">
-<meta property="og:image" content="https://esaka-doko.github.io/og.png">
+<meta property="og:image" content="https://esaka-doko.github.io/og-ny.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="江坂どこいく？ いま開いてる店が、すぐ分かる。ランチ、居酒屋、深夜、カフェ">
+<meta property="og:image:alt" content="江坂で年末年始に開く店。大晦日、元日、1/2、1/3の営業を確かめた店を、日ごとに時間つきで">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icon.png?2"><link rel="apple-touch-icon" href="icon.png?2">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
@@ -132,6 +133,8 @@ header{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:ce
 .tq{display:inline-flex;align-items:center;justify-content:center;min-width:46px;min-height:44px;border:0;padding:0 8px;border-radius:15px;background:#e9efff;color:#1443c4;font-size:.875rem;font-weight:700;text-decoration:none}.tw{display:flex;justify-content:flex-end;gap:8px;margin-top:5px}
 details.un{background:#fbfaf6;box-shadow:none;border:1.5px dashed #c9c5b8}details.un .ic{opacity:.55}details.un .n{color:#4a4d54}details.un .st{font-size:.9375rem}.tb{background:var(--blue);color:#fff}
 .act .tl{background:var(--blue);color:#fff}
+.tq.tz{flex-direction:column;line-height:1.2;padding:0 4px}.tq.tz,.act .tz{background:#eceae3;color:var(--sub)}.tz small{font-size:.75rem;font-weight:700}.act .tz small{margin-left:6px}
+#tc{position:fixed;inset:0;z-index:40;background:#17181c80;display:grid;align-items:end;justify-items:center;padding:16px 16px max(16px,env(safe-area-inset-bottom,0px))}#tc>div{background:#fff;border-radius:22px;padding:18px;width:100%;max-width:420px;max-height:100%;overflow:auto;display:grid;gap:10px}#tc b{font-size:1.125rem;font-weight:800}#tcq,#tcg{min-height:50px;border:0;border-radius:25px;font-weight:800;display:grid;place-items:center;text-decoration:none}#tcq{background:var(--blue);color:#fff}#tcg{background:#eceae3;color:var(--ink)}
 /* 開いてる店が少ない時の帯 */
 .mapbox{display:flex;flex-direction:column}#scr{flex:1;min-height:0;height:auto}.cr{position:static;background:#fff}
 .sm{font-size:.9375rem;font-weight:700;color:var(--blue);padding-right:52px;margin-bottom:4px}.fwrap{position:relative;margin:0 -16px 12px}.fwrap .find{margin:0}.fn{position:absolute;right:0;top:2px;bottom:2px;border:0;background:linear-gradient(90deg,#f6f4ee00,var(--soft) 38%);width:72px;padding:0 10px 0 0;text-align:right;font-weight:800;font-size:1.5rem;color:#1443c4}
@@ -156,7 +159,7 @@ details.un{background:#fbfaf6;box-shadow:none;border:1.5px dashed #c9c5b8}detail
 #wipe{border:0;border-radius:18px;background:#e9efff;color:#1443c4;font-weight:700;min-height:44px;padding:0 14px;margin-left:6px}#bk{border:0;background:none;min-height:44px;padding:0;color:#1443c4;font-weight:700}.act [data-went][aria-pressed=true]{background:#dff3da;color:#1d5b1a}
 .ny .nyb{flex:none;min-height:50px;padding:0 4px 0 0;background:none;font-size:.8125rem;line-height:1.35;text-align:left;color:#1443c4}
 .nyt{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin:10px 0}.nyt button{border:0;border-radius:14px;background:#fff;min-height:54px;padding:3px 0;font-weight:800;line-height:1.3;box-shadow:0 1px 3px #0000001f}.nyt small{display:block;font-size:.75rem;color:var(--blue)}.nyt button[aria-pressed=true]{background:var(--blue);color:#fff}.nyt button[aria-pressed=true] small{color:#fff}
-#nyv .nxl{margin-top:10px}.nyc{display:flex;align-items:center;gap:4px;background:#fff;border-radius:16px;box-shadow:0 1px 3px #0000001f;padding-right:10px}.nyc .tw{flex:none;margin:0}#nyv .nyc.dn{box-shadow:none}#nyv .fw{flex:1;padding:9px 0 9px 16px;white-space:normal;background:none}#nyv .fw small{font-size:.9375rem}#nyv .fw .s2{font-weight:500;color:var(--sub)}
+#nyv h3{margin:14px 0 4px}#nyv .nxl{margin-top:10px}.nyc{display:flex;align-items:center;gap:4px;background:#fff;border-radius:16px;box-shadow:0 1px 3px #0000001f;padding-right:10px}.nyc .tw{flex:none;margin:0}#nyv .nyc.dn{box-shadow:none}#nyv .fw{flex:1;padding:9px 0 9px 16px;white-space:normal;background:none}#nyv .fw small{font-size:.9375rem}#nyv .fw .s2{font-weight:500;color:var(--sub)}
 .nyh{display:none}@media(min-width:900px){.nyh{display:flex;align-items:center;gap:8px;font-size:.9375rem;font-weight:700;margin:0 0 10px}.nyh button{border:0;border-radius:22px;background:#fff;min-height:44px;padding:0 16px;font-weight:700;box-shadow:0 1px 3px #0000001f}.nyh button[aria-pressed=true]{background:var(--blue);color:#fff}}
 /* 文字が大きい時(.bt)・画面の高さが足りない時(.tall)は、固定をやめてページごと動かす */
 #uses,.nyt{overflow-x:auto;scrollbar-width:none}#uses{grid-template-columns:repeat(5,minmax(max-content,1fr))}.nyt{grid-auto-columns:minmax(max-content,1fr);padding-bottom:3px}
@@ -193,11 +196,12 @@ h1{font-size:min(1.0625rem,5.4vw)}nav button{font-size:min(.875rem,4.3vw);white-
     <div class="ord" role="group" aria-label="並び順"><button type="button" data-o="near" id="onear">駅に近い順</button><button type="button" data-o="late">遅くまで開いてる順</button></div>
     <div id="list"></div><p class="note">満席かどうかは分かりません。行く前に店へご確認ください。</p></section>
   <section id="vpick"><h2 id="ph">きょうの3軒</h2><div id="win" aria-live="polite"></div><button id="again" type="button">ほかの3軒にする</button></section>
-  <section id="vny"><h2>年末年始に開く店</h2><div id="nyv" aria-live="polite"></div></section>
+  <section id="vny"><h2>江坂で年末年始に開く店</h2><div id="nyv" aria-live="polite"></div></section>
   <section id="vnews"><h2>江坂の開店・閉店</h2><div id="nh"><h3>これから</h3><ul id="nf"></ul></div><h3>この1年</h3><ul id="nl"></ul>
     <div class="about"><h3>このページについて</h3><p>江坂の店をすべて載せたものではありません。営業時間は各店の掲載ページや地域ニュースで調べたもので、日付は店ごとに書いています。地図の印は住所から置いた目安、距離は直線です。印の中の数字は、そこで開いてる店の数です。</p><p>用途は、店の種類と営業時間からこのページが分けた目安です。「5千円〜」は、夜の予算が5千円以上の店です。</p><p>「4人で」は、個室があるか総席数30席以上の店です。広さは総席数で分けています。25席までが「こぢんまり」、26〜60席が「ふつう」、61席からが「広い」です。</p><p>「行った」と「きょうの3軒」の記録は、この端末の中だけに残ります。どこにも送りません。<button type="button" id="wipe">記録を消す</button></p><p>臨時休業や貸切、満席は反映されません。行く前に各店へご確認ください。</p><p>終電は江坂駅を出る時刻で、平日も土・日・休日も同じです（2025年10月14日のダイヤを、2026年12月30日に確認）。帰る前にOsaka Metroの時刻表（<a href="https://kensaku.osakametro.co.jp/timetable/subway/dia/station/25850/1019/1" target="_blank" rel="noopener">なんば方面</a>、<a href="https://kensaku.osakametro.co.jp/timetable/subway/dia/station/25850/1019/2" target="_blank" rel="noopener">箕面萱野方面</a>）でご確認ください。</p></div></section>
 </main>
 <nav aria-label="画面の切り替え"><button type="button" data-v="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.500-7-11.500a7 7 0 0 1 14 0C19 14.500 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>地図</button><button type="button" data-v="list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>一覧</button><button type="button" data-v="pick" id="pick"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.500 8.500h.01M15.500 8.500h.01M12 12h.01M8.500 15.500h.01M15.500 15.500h.01"/></svg>おまかせ</button><button type="button" data-v="news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7zM10 20.500h4"/></svg>お知らせ</button></nav>
+<div id="tc" role="alertdialog" aria-modal="true" aria-labelledby="tcn" aria-describedby="tcm" hidden><div><b id="tcn"></b><p id="tcm"></p><button type="button" id="tcq">あとにする</button><a id="tcg" href="#">それでも電話する</a></div></div>
 <div id="toast" role="status" hidden></div>
 
 <script>{
@@ -297,7 +301,7 @@ const S=[
 {n:'原価ビストロ チーズプラス 江坂',g:'チーズ料理・イタリアン',a:'江坂町1-23-32 リバーボール江坂1F',b:3,bl:'3千円台',wk:[17,23,22],d:{6:[16,23,22],0:[16,23,22],7:[16,23,22]},sp:no('01-01','01-02'),yo:'12-30 01-03 01-04',m:'不定休',c:'あり（全80席）',cn:1,rm:1,s:'禁煙',p:'カード・PayPay可',tel:'06-6318-9440',at:'2026年12月30日',ev:'r',u:HP+'strJ003560206/',ul:'予約ページ'},
 {n:'東大門 とり鍋屋',g:'韓国料理・とり鍋',a:'江坂町1-23-33',wk:[11.5,24.5],d:{0:[17.5,23.5],6:[17.5,24.5],7:[17.5,24.5]},m:'不定休あり',at:'店の更新日は不明',old:1,ev:'c',u:'https://www.navitime.co.jp/category/0310006002/27205008000/'},
 {n:'今日しかない 江坂店',g:'居酒屋・海鮮と焼鳥',a:'江坂町1-23-33 第7マイダビル1F',w:1,wk:[17,26],d:{0:null},sp:{'2026-12-30':[17,26]},end:'2026-12-30',m:'12月30日が最後の営業日',at:'2026年12月23日',ev:'n',u:'https://suita.goguynet.jp/2026/12/23/kyousikanai/',ul:'閉店の記事'},
-{n:'おちば屋 江坂本店',g:'地鶏料理',a:'江坂町1-23-33 第7マイダビル2F',w:1,b:6,bl:'6〜7千円台',wk:[17,24,23],yo:'01-03 01-04',yu:'https://www.hotpepper.jp/strJ000742887/',s:'禁煙',ch:'なし',p:'カード・PayPay可',at:'2026年12月',ev:'r',u:IK+'122476/'},
+{n:'おちば屋 江坂本店',g:'地鶏料理',a:'江坂町1-23-33 第7マイダビル2F',w:1,b:6,bl:'6〜7千円台',wk:[17,24,23],yo:'01-03 01-04',yu:'https://www.hotpepper.jp/strJ000742887/',m:'不定休・閉店は23時とする案内もあります',s:'禁煙',ch:'なし',p:'カード・PayPay可',tel:'050-5493-1609',at:'2026年12月',ev:'r',u:IK+'122476/'},
 {n:'カレーや デッカオJr.',lb:'1,000円前後',ln:1000,g:'カレー',a:'江坂町1-23-33 第7マイダビル2F',l:[11,15],wk:null,m:'昼のみ・売り切れ次第終了・月1回ほど不定休',seat:11,s:'禁煙',p:'PayPay可（カード不可）',tel:'06-6389-6655',at:'2026年11月26日の利用者の投稿で営業を確認',ev:'w',u:HP+'strJ003388029/',ul:'予約ページ'},
 {n:'BAR 日果',g:'バー・ニッカウイスキー',a:'江坂町1-23-33 第7マイダビル3B',w:1,b:3,bl:'3千円台',bar:1,wk:[19,26,25],sp:no('01-01','01-02','01-03','01-04','01-05','01-06'),m:'不定休',s:'喫煙可',p:'カード可',at:'2026年12月28日',ev:'r',u:HP+'strJ001268146/'},
 {n:'わら焼きと海鮮 太郎丸 江坂店',g:'かつおのわら焼き・海鮮',a:'江坂町1-23-33 第7マイダビルB1',w:1,b:4,bl:'4千円前後',wk:[17,24,23],d:{5:[17,26,25],6:[17,25,24],0:[17,23,22],7:[17,23,22]},sp:{'2026-12-31':null,'2027-01-01':null},yo:'01-02 01-03 01-04',yu:'https://r.gnavi.co.jp/k350200/',m:'12/31と1/1は休み・不定休あり',c:'あり（全90席）',cn:1,s:'禁煙（喫煙室あり）',p:'カード・電子マネー・PayPay可',tel:'050-5485-9892',at:'2026年12月30日',ev:'r',u:GN+'k350200/'},
@@ -457,8 +461,15 @@ const unsure=(s,x)=>x.st<=1&&x.st!==0&&(x.sure||s.old?'':'年末年始は要確�
 const state=(s,x)=>s.old?'営業は未確認':s.h24&&x.st<1&&x.h[1]-x.h[0]>=24?'24時間':x.st<1?hm(x.h[1])+'まで':x.st===1?hm(x.h[0])+'から':x.st===1.5?'要予約':x.st===2?'受付終了':x.st===2.5?'閉店':x.st===5?'営業は未確認':x.st===3?'時間は未確認':'休み';
 const wb=s=>{const g=went(s,DAYS[0]);return`<button type="button" data-went="${S.indexOf(s)}" aria-pressed="${g===0}">${g===0?'きょう行った ✓':g?g+'日前に行った':'行った'}</button>`};
 const EV={o:'公式サイトで確認',n:'地域ニュースなどの記事で確認',r:'予約サイトで確認（店が最近の予定を入れている）',w:'予約サイトの掲載だけで確認。移転や休みが反映されていないことがあります',c:'紹介記事やまとめページで確認。古いことがあります',l:'現地で、営業しているのを確認。営業時間は掲載ページによるので、変わっていることがあります'};
-const tel=(s,c='')=>s.tel?`<a class="${c}" href="tel:${s.tel}">電話 ${s.tel}</a>`:'';
-const two=(s,k)=>`<span class="tw"><button type="button" class="tq" ${k}="${S.indexOf(s)}" aria-label="${s.n}を地図で見る">地図</button>${s.tel?`<a class="tq${s.old?' tb':''}" href="tel:${s.tel}" aria-label="${s.n}に電話 ${s.tel}">電話</a>`:''}</span>`;
+// いまの時刻で、電話してよいか。''=営業時間中。時間の分からない店は、夜21時〜朝10時だけ止める
+const shutnow=s=>{const x=look1(s,DAYS[0],nowt),q=s.old||x&&!x.sure;if(!x)return'営業を終えた店です。';if(x.st<1||x.st===1.5||x.st===2)return'';if(x.st===3)return nowt>=10&&nowt<21?'':'営業時間が分かっていない店です。';return x.st===4?'きょうは休み'+(s.old?'のはずです。':'です。'):x.st===1?`いまは営業時間外${q?'のはずです':'です'}（${hm(x.h[0])}から）。`:`きょうの営業は${q?'終わっているはずです':'終わりました'}。`};
+const zl=z=>/分かっていない/.test(z)?'夜間':/休み/.test(z)?'休み':'時間外';
+const tel=(s,c='')=>{if(!s.tel)return'';const z=shutnow(s);return`<a class="${c}${z?' tz':''}" data-tel="${S.indexOf(s)}" href="tel:${s.tel}">電話 ${s.tel}${z?`<small>${zl(z)}</small>`:''}</a>`};
+// 時間外に電話を押したら、かける前に知らせる
+let tb=null;const tcx=()=>{$('tc').hidden=true;if(tb&&document.contains(tb))tb.focus({preventScroll:true});tb=null};
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-tel]');if(!a)return;const s=S[a.dataset.tel],z=shutnow(s);if(!z)return;e.preventDefault();e.stopPropagation();tb=a;$('tcn').textContent=s.n;$('tcm').textContent=z+'夜中や休みの日の電話は、お店の負担になります。開いている時間にかけてください。';$('tcg').href='tel:'+s.tel;$('tc').hidden=false;$('tcq').focus({preventScroll:true})},true);
+$('tcq').onclick=tcx;$('tcg').onclick=()=>setTimeout(tcx,300);$('tc').onclick=e=>{if(e.target===$('tc'))tcx()};$('tc').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();tcx()}else if(e.key==='Tab'){e.preventDefault();(document.activeElement===$('tcq')?$('tcg'):$('tcq')).focus()}});
+const two=(s,k)=>`<span class="tw"><button type="button" class="tq" ${k}="${S.indexOf(s)}" aria-label="${s.n}を地図で見る">地図</button>${s.tel?(z=>`<a class="tq${z?' tz':s.old?' tb':''}" data-tel="${S.indexOf(s)}" href="tel:${s.tel}" aria-label="${s.n}に電話 ${s.tel}${z?`（いまは${zl(z)}）`:''}">電話${z?`<small>${zl(z)}</small>`:''}</a>`)(shutnow(s)):''}</span>`;
 const acts=(s,extra='')=>`<div class="act">${tel(s,'tl')}${extra}<a href="${gm(s)}" target="_blank" rel="noopener">Googleマップ</a><button type="button" data-copy="${S.indexOf(s)}">誘う文コピー</button>${wb(s)}</div>`;
 function next(s,D,t2,head){t2=Math.min(t2,28.5);const L=S.filter(o=>o!==s&&!o.cafe&&o.tel&&!o.to).map(o=>({o,x:look(o,D,t2),m:Math.round(Math.hypot(o.x-s.x,o.y-s.y)*.981/10)*10})).filter(q=>q.x&&q.x.st<1&&q.x.h[1]-t2>=1);
   const sc=q=>q.m-(q.o.bar?150:0)+(q.x.st?50:0);L.sort((a,b)=>sc(a)-sc(b));
@@ -474,10 +485,16 @@ function nyrow(){const L=DAYS.map((D,i)=>({D,i})).filter(q=>q.i&&YE(q.D));$('ny'
 // 年末年始の画面。その日に営業を確かめた店だけを、時間つきで駅から近い順に
 // 選んだ日を上の日にち・時刻と地図に反映する。時刻を選んでいなければ、昼の時間に見ている人は昼、ほかは夜。今日は「いま」
 function nymap(h){sel=null;if(!nyd&&!h)return reset();const p=+$('time').value;$('day').value=nyd;if(!nyd&&h<=nowt)return reset();$('time').value=h||(p>=11&&p<15?12:19);win=null;real=null;isnow=false;draw();const a=document.querySelector('#hr [aria-pressed=true]');if(a)$('times').scrollLeft=a.offsetLeft-$('times').offsetLeft-16}
+const YN={'12-30':'年末','12-31':'大晦日','01-01':'元日','01-02':'正月','01-03':'正月','01-04':'正月明け'};
+// 日付ごとの見出しと文。軒数は「営業を確かめた店」の数で、開いている店の全部ではない
+const nyt=(D,O,un)=>{const at=h=>O.filter(s=>look(s,D,h).st===0||look(s,D,h).st===1.5).length;return`<h3>${YN[D.iso.slice(5)]}（${+D.iso.slice(5,7)}/${+D.iso.slice(8)}）に江坂で開く店</h3><p class="note">営業を確かめた店が${O.length}軒。昼12時は${at(12)}軒、夜19時は${at(19)}軒です。${un?`ほかに${un}軒は未確認で、開いている店もあるかもしれません。`:''}売り切れや満席で早く閉まることがあります。</p>`};
+const nyun=D=>S.filter(s=>look(s,D,0)&&dayst(s,D)===null).length;
+// 開く前は、日ごとの店名と文を入れておく（検索から来る人の言葉と合わせる）
+function nyall(){if(document.body.dataset.v!=='nenmatsu')$('nyv').innerHTML=DAYS.filter(YE).map(D=>{const O=opens(D);return nyt(D,O,nyun(D))+`<p>${O.map(short).join('、')}</p>`}).join('')}
 let nyd=0;function nenmatsu(){const L=DAYS.map((D,i)=>({D,i})).filter(q=>YE(q.D));if(!L.length)return view(innerWidth<900?'map':'list');
-  const{D,i}=L.find(q=>q.i===nyd)||L[0];nyd=i;const rk=s=>{if(i)return 0;const x=look(s,D,nowt);return x.st===0||x.st===1.5?0:x.st===1||x.st===.5?1:2},O=opens(D).map(s=>[s,rk(s)]).sort((a,b)=>a[1]-b[1]).map(q=>q[0]),un=S.filter(s=>{const x=look(s,D,0);return x&&dayst(s,D)===null}).length,g=q=>hm(q[0])+'〜'+hm(q[1]);
+  const{D,i}=L.find(q=>q.i===nyd)||L[0];nyd=i;const rk=s=>{if(i)return 0;const x=look(s,D,nowt);return x.st===0||x.st===1.5?0:x.st===1||x.st===.5?1:2},O=opens(D).map(s=>[s,rk(s)]).sort((a,b)=>a[1]-b[1]).map(q=>q[0]),un=nyun(D),g=q=>hm(q[0])+'〜'+hm(q[1]);
   const hrsof=s=>{const a=look(s,D,0),b=look(s,D,17),l=a.l&&a.ls?g(a.l):'',n=!b.lun&&b.hd&&b.sure?s.h24&&b.hd[1]-b.hd[0]>=24?'24時間':g(b.hd):'';return[l,n].filter(Boolean).join('、')+(a.l&&!a.ls?'（昼は未確認）':'')};
-  $('nyv').innerHTML=`<div class="nyt" role="group" aria-label="日にち">${L.map(q=>`<button type="button" data-nyd="${q.i}" aria-pressed="${q.i===i}">${+q.D.iso.slice(5,7)}/${+q.D.iso.slice(8)}<small>${DN[q.D.w]}・${opens(q.D).length}軒</small></button>`).join('')}</div><div class="nyh" role="group" aria-label="地図に出す時刻">地図に出す時刻${[[12,'昼12時'],[19,'夜19時']].map(([h,n])=>`<button type="button" data-nyh="${h}" aria-pressed="${!isnow&&+$('day').value===nyd&&+$('time').value===h}">${n}</button>`).join('')}</div><p class="note">公式サイトや予約サイトで、この日の営業を確かめた店です。売り切れや満席で早く閉まることがあります。</p><div class="nxl">${O.map(s=>`<div class="nyc${rk(s)>1?' dn':''}"><button type="button" class="fw o${rk(s)>1?' dn':''}" data-nys="${S.indexOf(s)}">${short(s)}<small>${hrsof(s)}</small><small class="s2">${i?'':`<b class="k${rk(s)}">${['いま開いてる','このあと開く','きょうは終わりました'][rk(s)]}</b> `}${s.g}・${where(s)}</small></button>${two(s,'data-nym')}</div>`).join('')||'<p class="none">営業を確かめた店がまだありません。</p>'}</div>${un?`<p class="note">ほかに、この日の営業を確かめきれていない店が${un}軒あります。</p>`:''}${D.iso==='2026-12-31'?`<p class="note">${eve(D).replace('<br>','')}</p>`:''}`}
+  $('nyv').innerHTML=`<div class="nyt" role="group" aria-label="日にち">${L.map(q=>`<button type="button" data-nyd="${q.i}" aria-pressed="${q.i===i}">${+q.D.iso.slice(5,7)}/${+q.D.iso.slice(8)}<small>${DN[q.D.w]}・${opens(q.D).length}軒</small></button>`).join('')}</div><div class="nyh" role="group" aria-label="地図に出す時刻">地図に出す時刻${[[12,'昼12時'],[19,'夜19時']].map(([h,n])=>`<button type="button" data-nyh="${h}" aria-pressed="${!isnow&&+$('day').value===nyd&&+$('time').value===h}">${n}</button>`).join('')}</div>${nyt(D,O,un)}<div class="nxl">${O.map(s=>`<div class="nyc${rk(s)>1?' dn':''}"><button type="button" class="fw o${rk(s)>1?' dn':''}" data-nys="${S.indexOf(s)}">${short(s)}<small>${hrsof(s)}</small><small class="s2">${i?'':`<b class="k${rk(s)}">${['いま開いてる','このあと開く','きょうは終わりました'][rk(s)]}</b> `}${s.g}・${where(s)}</small></button>${two(s,'data-nym')}</div>`).join('')||'<p class="none">営業を確かめた店がまだありません。</p>'}</div><p class="note">公式サイトや予約サイトで、この日の営業を確かめた店だけです。</p>${D.iso==='2026-12-31'?`<p class="note">${eve(D).replace('<br>','')}</p>`:''}`}
 let full=false;function row({s,x},D,t,only){const h=x.h,i=S.indexOf(s);
   const off=s.d?Object.keys(s.d).filter(k=>s.d[k]===null).map(k=>k==='7'?'祝':DN[k]).join('・'):'';
   const rg=(q,u)=>q&&hm(q[0])+'〜'+hm(q[1])+(u?'（要確認）':''),ye=(D.iso.slice(5)>='12-30'||D.iso.slice(5)<='01-04')&&!s.yo?.includes(D.iso.slice(5)),du=s.old||ye&&!(s.sp&&D.iso in s.sp);
@@ -516,7 +533,7 @@ const maybe=(D,t)=>S.filter(s=>hitkw(s)&&(!use||USE[use][1](s,Math.max(t,17)))&&
 const nxt=(D,t)=>upcoming(D,t).map(q=>`<button type="button" class="fw" data-few="${S.indexOf(q.s)}">${short(q.s)}<small>${q.w}・${where(q.s)}</small></button>`).join('');
 // 12/30〜1/4は、最初の画面に年末年始の入口を出す
 const gounk=()=>{view('list');const e=document.querySelector('.gh.uh');if(e)e.scrollIntoView({block:'start'})};
-function hint(){const h=$('hint'),q=DAYS[0];h.hidden=!YE(q);h.textContent=YE(q)&&q.iso>'2026-12-30'?`きょう ${+q.iso.slice(5,7)}/${+q.iso.slice(8)} に開く店 ${opens(q).length}軒を、時間つきで見る ›`:'年末年始に開く店を、日ごとに見る ›'}
+function hint(){const h=$('hint'),q=DAYS[0];h.hidden=!YE(q);h.textContent=YE(q)&&q.iso>'2026-12-30'?`きょう ${+q.iso.slice(5,7)}/${+q.iso.slice(8)} に開く店、確かめた${opens(q).length}軒を見る ›`:'年末年始に開く店を、日ごとに見る ›'}
 $('hint').onclick=()=>{nyd=0;view('nenmatsu')};
 function few(D,t,L){const O=L.filter(o=>o.x.st===0),n=$('few').hidden=O.length>4;if(n)return;const N=nxt(D,t),u=upcoming(D,t)[0],m=u&&u.i===DAYS.indexOf(D)&&!u.u?0:maybe(D,t);
   $('few').innerHTML=`<h2>${O.length?'開いてる店':'次に開く店'}${m?`<span>このあと開くか未確認 ${m}軒</span>`:O.length&&u?`<span>次は ${u.w.replace('から','')} ${short(u.s)}</span>`:''}</h2><div>${O.map(({s,x})=>`<button type="button" class="fw o" data-few="${S.indexOf(s)}">${short(s)}<small>${state(s,x)}・${where(s)}</small></button>`).join('')}${m?`<button type="button" class="fw m" data-ml>未確認の${m}軒を見る<small>一覧の「このあと開く店」へ</small></button>`:''}${N}</div>`}
@@ -651,7 +668,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]'),c=e.
   if(e.target.closest('[data-news]')){e.preventDefault();view('news')}
   if(c){const s=S[c.dataset.copy],{D,t}=cur(),m=`${D.s} ${hm(+c.dataset.t||t)}、江坂の「${s.n}」どう？\n${s.g}${yen(s,t)?'・'+yen(s,t):''}\n${gm(s)}`;navigator.clipboard.writeText(m).then(()=>say('誘う文をコピーしました'),()=>say('コピーできませんでした'))}});
 // 時計: 開いたままでも「いま」が進み、選んだ時刻が過ぎたら「いま」に戻る。店の状態が変わったときだけ描き直す
-function tick(){const n=clock();if(DAYS[0].iso!==day0||!isnow&&$('day').value==='0'&&+$('time').value<=n.t){reset();return auto()}
+function tick(){const n=clock();if(DAYS[0].iso!==day0||!isnow&&$('day').value==='0'&&+$('time').value<=n.t){reset();nyall();return auto()}
   if(n.t===nowt)return;nowt=n.t;$('now').textContent='いま '+hm(n.t);
   if(isnow){real=n.real;$('time').value=n.t;if(win?.s){const x=look(win.s,DAYS[0],n.t);if(!x||x.st>=1)win=null}else if(win?.T?.some(o=>{const x=look(o.s,DAYS[0],n.t);return!x||x.st>=1}))win=null}
   const g=Math.floor(n.t*6)+S.map(s=>look(s,DAYS[0],n.t)?.st).join();if(g!==sig){sig=g;draw();auto();if(document.body.dataset.v==='nenmatsu')nenmatsu()}}
@@ -678,7 +695,7 @@ function link(){let q=[],dq=null;try{const p=new URLSearchParams(location.search
   for(const v of q){const f=F.find(o=>o[0]===v);if(f){on.add(v);on.delete({ns:'ys',ys:'ns',small:'big',big:'small',one:'four',four:'one'}[v])}else if(Object.hasOwn(USE,v))use=v}
   if(on.size)chips(false);win=null;draw();const a=document.querySelector('#hr [aria-pressed=true]');if(a)$('times').scrollLeft=a.offsetLeft-$('times').offsetLeft-16;
   const v=q.find(v=>['map','list','pick','news','nenmatsu'].includes(v));if(v&&!(v==='map'&&innerWidth>=900))view(v)}
-link();addEventListener('hashchange',()=>{clr();chips(true);reset();link()});
+link();nyall();addEventListener('hashchange',()=>{clr();chips(true);reset();link()});
 sw=$('scr').clientWidth;sh=$('scr').clientHeight;const ro=new ResizeObserver(()=>{const c=$('scr'),w=c.clientWidth,q=c.clientHeight;if(!w||!q)return;if(!sw||!sh){K=Math.max(K,w/MW);pins(calc().L);pan(ST[0],ST[1]+20)}else{c.scrollLeft-=(w-sw)/2;c.scrollTop-=(q-sh)/2}sw=w;sh=q;const m=$('scr').clientWidth/MW;if(m>K){K=m;pins(calc().L);pan(...ST)}});ro.observe($('scr'));
 }</script>
 <noscript><p style="padding:16px">江坂駅まわりのランチ、居酒屋、カフェ、深夜や年末年始に営業する店を、いまの時刻で探せるページです。見るにはブラウザのJavaScriptを使える設定にしてください。</p></noscript>
